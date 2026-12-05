@@ -1,0 +1,70 @@
+{
+  "reference_case": "reference_86",
+  "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+  "seed": 1042,
+  "days": 343,
+  "steps": 32928,
+  "minutes_per_step": 15,
+  "vehicles": 86,
+  "rated_kw_per_vehicle": 11,
+  "installed_kw": 946,
+  "power_coincidence_factor": 0.1557011980267795,
+  "max_charging_vehicle_fraction": 0.16279069767441862,
+  "active_power_above_kw": 1e-08,
+  "peak_power": {
+    "grid_time": "2016-06-15T17:00:00",
+    "vehicle_time": "2017-06-14T17:00:00",
+    "ev_kw": 147.2933333333334,
+    "charging_vehicles": 14,
+    "trafo_loading_percent": 66.9841670961989
+  },
+  "peak_transformer": {
+    "grid_time": "2016-03-09T17:15:00",
+    "vehicle_time": "2017-03-08T17:15:00",
+    "ev_kw": 146.77333333333337,
+    "charging_vehicles": 14,
+    "trafo_loading_percent": 81.41499655252484
+  },
+  "peak_count_steps": [
+    {
+      "grid_time": "2016-03-09T17:15:00",
+      "vehicle_time": "2017-03-08T17:15:00",
+      "ev_kw": 146.77333333333337,
+      "charging_vehicles": 14,
+      "trafo_loading_percent": 81.41499655252484
+    },
+    {
+      "grid_time": "2016-06-15T17:00:00",
+      "vehicle_time": "2017-06-14T17:00:00",
+      "ev_kw": 147.2933333333334,
+      "charging_vehicles": 14,
+      "trafo_loading_percent": 66.9841670961989
+    },
+    {
+      "grid_time": "2016-07-21T17:15:00",
+      "vehicle_time": "2017-07-20T17:15:00",
+      "ev_kw": 139.24,
+      "charging_vehicles": 14,
+      "trafo_loading_percent": 62.84933169141016
+    },
+    {
+      "grid_time": "2016-07-21T17:30:00",
+      "vehicle_time": "2017-07-20T17:30:00",
+      "ev_kw": 124.1733333333333,
+      "charging_vehicles": 14,
+      "trafo_loading_percent": 56.44661880369974
+    }
+  ],
+  "static_at_base_net_import_peak": {
+    "FNN": {
+      "power_coincidence_factor": 0.22760000000000002,
+      "ev_kw": 215.30960000000033,
+      "trafo_loading_percent": 122.29676458575307
+    },
+    "FNN_rural": {
+      "power_coincidence_factor": 0.27312000000000003,
+      "ev_kw": 258.37152000000043,
+      "trafo_loading_percent": 140.7004607302856
+    }
+  }
+}

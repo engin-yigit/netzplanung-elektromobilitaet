@@ -1,0 +1,28 @@
+{
+  "checked": "2026-11-07",
+  "publisher": "NOW GmbH / Nationale Leitstelle Ladeinfrastruktur",
+  "catalog_url": "https://www.govdata.de/suche/daten/einfach-zu-hause-laden-studie-zum-ladeverhalten-von-privatpersonen-mit-elektrofahrzeug-und-eige",
+  "catalog_api_url": "https://www.govdata.de/ckan/api/3/action/package_show?id=einfach-zu-hause-laden-studie-zum-ladeverhalten-von-privatpersonen-mit-elektrofahrzeug-und-eige",
+  "files": {
+    "metadata.xlsx": {
+      "url": "https://d1269bxe5ubfat.cloudfront.net/Studie_privLIS/Studie-privLIS_Metadaten-mobilithek.xlsx",
+      "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+      "bytes": 79111,
+      "sha256": "698be0a69d16754acf4c6044d25481b9b82fd75f3b3619471fa3223d8383ad0f",
+      "status": "available_locally"
+    },
+    "survey.csv": {
+      "url": "https://d1269bxe5ubfat.cloudfront.net/Studie_privLIS/Studie-privLIS_Datensatz-mobilithek.csv",
+      "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+      "bytes": 33297525,
+      "sha256": "bf7d98c2309b348d64554189c9221daf4234fc2ae6711f3e69b1e2d9c8d16cb6",
+      "status": "available_locally"
+    }
+  },
+  "usage": "Selbstauskunft. Für die Auswertung nur technische Spalten eines vollständigen Downloads verwenden. Keine Standort- oder Personenkennungen exportieren.",
+  "report": {
+    "url": "https://www.now-gmbh.de/wp-content/uploads/2025/01/Einfach-zu-Hause-laden_Studie_Leitstelle-Ladeinfrastruktur.pdf",
+    "bytes": 1709097,
+    "sha256": "8faf7d98f394ec312fe2a2e162b8af035a7bca71b1d8a08cfa68be445f93ead0"
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "grid_step": 0,
+    "ev_kw_each": 0,
+    "max_voltage_error_pu": 0.0,
+    "line_loading_error_percent": 0.0,
+    "trafo_loading_error_percent": 0.0
+  },
+  {
+    "grid_step": 2000,
+    "ev_kw_each": 4.2,
+    "max_voltage_error_pu": 3.1966266300642587e-09,
+    "line_loading_error_percent": 2.3583547630323665e-06,
+    "trafo_loading_error_percent": 2.0065741068719944e-06
+  },
+  {
+    "grid_step": 18000,
+    "ev_kw_each": 2,
+    "max_voltage_error_pu": 4.067929326723174e-10,
+    "line_loading_error_percent": 3.086079161107591e-07,
+    "trafo_loading_error_percent": 3.1012677936814725e-07
+  },
+  {
+    "grid_step": 30000,
+    "ev_kw_each": 0,
+    "max_voltage_error_pu": 3.020617311833007e-09,
+    "line_loading_error_percent": 4.763734740009795e-06,
+    "trafo_loading_error_percent": 2.6673193556092656e-06
+  },
+  {
+    "grid_step": 30000,
+    "ev_kw_each": 6,
+    "max_voltage_error_pu": 2.616795669041494e-13,
+    "line_loading_error_percent": 1.546425210108282e-10,
+    "trafo_loading_error_percent": 2.2239987629291136e-10
+  }
+]

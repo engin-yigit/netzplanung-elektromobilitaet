@@ -1,0 +1,104 @@
+{
+  "frozen_on": "2026-11-09",
+  "status": "Die Kriterien des Hauptversuchs sind hier definiert. Zur Distanzkalibrierung werden ausschließlich Mobilitätsdaten verwendet.",
+  "network_code": "1-LV-rural2--0-sw",
+  "ev_counts": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    86
+  ],
+  "counts_mean": "Ein generisches EV je ausgewähltem H0-Knoten. Die Zahl beschreibt die Knotenbelegung, der Haushaltsanteil ist unbekannt.",
+  "capacity_kwh": 60,
+  "home_station_kw": 11,
+  "vehicle_acceptance_kw": 11,
+  "charging_efficiency": 0.9,
+  "initial_soc": 0.5,
+  "voltage_min_pu": 0.9,
+  "voltage_max_pu": 1.1,
+  "thermal_limit_percent": 100,
+  "voltage_interpretation": "Spannungsprüfung in Viertelstunden. Messungen der Mittelspannungsreserve und des Spannungsfalls der Hausinstallation fehlen. Eine EN-50160-Konformitätsprüfung erfordert weitere Daten.",
+  "voltage_sensitivity": [
+    0.95,
+    1.05
+  ],
+  "control_floor_kw": 4.2,
+  "control_release_thermal_percent": 98,
+  "control_release_voltage_pu": 0.905,
+  "control": "Ideale AC-Rückmeldung im aktuellen Zeitschritt ohne Kommunikationsverzug. Regelung an betroffenen Abgängen, bei Trafoüberlast an allen EV. Haushaltslast bleibt erhalten. Untergrenze 4,2 kW, keine Fahrtenprognose, Mindestdauer ein Schritt. Freigabe anhand des ungesteuerten Vergleichs mit Hysterese. Rückspeisung und Überspannung werden ausgewiesen.",
+  "service_max_additional_departure_deficit_kwh": 0.5,
+  "service_max_additional_unserved_drive_kwh": 0.001,
+  "service_interpretation": "Jede abgeschlossene Standzeit zu Hause wird bei Abfahrt mit der Sofortladung desselben Fahrzeugs verglichen, auch bei kurzer Standzeit. Absolute Zieldefizite separat ausweisen. 0,5 kWh ist die Projekttoleranz.",
+  "static_g_range": [
+    0.2,
+    0.4,
+    0.6,
+    1.0
+  ],
+  "static_reference": "Öffentliche FNN-Stützwerte (2021) für 11 kW: 0,60 bei 10, 0,35 bei 20, 0,26 bei 50 und 0,17 bei 150 Ladepunkten. Dazwischen lineare Interpolation. Ländlicher Zuschlag 20 %, maximal g=1. Das lizenzierte Planungstool wurde nicht verwendet.",
+  "static_base": "Zeitpunkt des höchsten aggregierten Nettobezugs im Basisprofil. PV und Last P/Q werden zum selben Zeitpunkt angesetzt.",
+  "reinforcement_rule": "Bei Grenzverletzung trotz Regelung überlastete Trafos und Leitungen verdoppeln. Bei ausschließlicher Verletzung des Servicekriteriums werden die bei Sofortladung überlasteten Elemente betrachtet. Sofortladung einmal neu rechnen und verbleibende Engpässe berichten. Reine Spannungsprobleme ohne thermisch auffälliges Element bleiben offen. Keine Kostenoptimierung.",
+  "blocks": [
+    {
+      "label": "winter",
+      "grid_start": "2016-02-08",
+      "vehicle_start": "2017-02-06"
+    },
+    {
+      "label": "spring",
+      "grid_start": "2016-04-18",
+      "vehicle_start": "2017-04-24"
+    },
+    {
+      "label": "summer",
+      "grid_start": "2016-08-08",
+      "vehicle_start": "2017-08-07"
+    },
+    {
+      "label": "autumn",
+      "grid_start": "2016-11-07",
+      "vehicle_start": "2017-11-06"
+    }
+  ],
+  "block_policy": "Vier vollständige Wochen ohne Zeitumstellung, abgeglichen nach Jahreszeit, Wochentag und Uhrzeit. Fahrzeughistorie ab November 2016. Gepaarte Steuerfälle starten mit gleichem Ausgangszustand. Für 48 Stunden Nachlauf wird die Netzwoche periodisch fortgesetzt. Keine Jahresgewichtung.",
+  "mobility_cases": [
+    {
+      "label": "low",
+      "theta": -1.25,
+      "calibration_median_km": 5955.4353,
+      "reference_scale_km": 6000
+    },
+    {
+      "label": "reference",
+      "theta": -0.06,
+      "calibration_median_km": 12335.9363,
+      "reference_scale_km": 12000
+    },
+    {
+      "label": "high",
+      "theta": 0.095,
+      "calibration_median_km": 25459.1854,
+      "reference_scale_km": 25000
+    },
+    {
+      "label": "purpose42",
+      "theta": -0.06,
+      "variant": "42_ridesharing",
+      "reference_scale_km": 12000
+    }
+  ],
+  "mileage_method": "Gewichtung der Weglängen mit w*exp(theta*Distanz/20 km). Bedingte Geschwindigkeiten, Zeiten und Aufenthalte bleiben erhalten, die Energie bestehender Fahrten wird nicht skaliert. Dauerhafte Distanzpräferenz ist eine Annahme. Kalibrierung mit acht Fahrzeugen (Startwert 42), Hauptprüfung mit 86 (1042). Die NOW-Werte 6.000/12.000/25.000 km sind Vergleichsgrößen.",
+  "sensitivity_design": "Drei Mobilitätsstufen über alle Belegungszahlen, geschachtelte Platzierung mit Startwert 42. Einzelvariationen bei 40 und 86 Ladepunkten: größte Distanz zuerst, Startwert 43, Basislast P/Q ×0,75/1,25, ohne PV, Ladeziel 80 %, Startschwelle 50 %, zweiter Untertyp für Zweck 4. Keine statistischen Szenariogewichte.",
+  "phase_model": "Symmetrischer AC-Lastfluss, dreiphasige 11-kW-Ladung bei Leistungsfaktor eins. Neutralleiter, Unsymmetrie, Schutz und thermische Dynamik gehören nicht zum elektrischen Lastfluss.",
+  "sources": [
+    "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html",
+    "https://www.vde.com/resource/blob/2445462/cbc3eb577b35e9a75ed6b89e0cde5ab7/vde-fnn-leitfaden-versorgungsqualitaet-data.pdf",
+    "https://www.vde.com/resource/blob/2093294/83b3dc0e7879d628af87d9710ac829ed/01-studie-gleichzeitigkeitsfaktoren-kurzfassung-data.pdf"
+  ]
+}

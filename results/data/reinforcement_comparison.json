@@ -1,0 +1,21 @@
+{
+  "purpose": "Technische Alternative. Investitionsbedarf und wirtschaftliches Optimum sind offen.",
+  "same_case": "critical_base250_all_86",
+  "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+  "critical_case_sha256": "af45d26698d873e3e79002340999e7075f18c5922e9b510801e1aa35f9ca756b",
+  "plan": "Zwei baugleiche 250-kVA-Trafos parallel, gleiche Stufe und relative Impedanz, vorhandene NS-Leitungen. Ideale Lastteilung angenommen. Kurzschluss, Schutz und Aufstellort sind separat zu prüfen.",
+  "control": "none",
+  "summary": {
+    "steps": 5376,
+    "violation_hours": 0.0,
+    "max_trafo_percent": 58.34838270367144,
+    "max_line_percent": 85.83988191645324,
+    "min_voltage_pu": 0.962592006003205,
+    "max_voltage_pu": 1.0292521630301166,
+    "tight_voltage_hours": 0.0,
+    "max_ev_kw": 146.77333333333337
+  },
+  "converged_load_flows": 5376,
+  "max_grid_balance_error_kw": 5.624840870854797e-13,
+  "service": "Identische ungesteuerte Ladung und Batteriehistorie. Konstruktionsbedingt keine zusätzliche Verzögerung oder Energielücke."
+}

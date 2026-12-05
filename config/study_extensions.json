@@ -1,0 +1,84 @@
+{
+  "declared_on": "2026-11-09",
+  "purpose": "Zusätzlicher Fall mit Zugang zu Heim- und Arbeitsplatzladung. Ergänzung nach der ersten Rechnung für geringen Fahrbedarf. Hauptkriterien bleiben erhalten.",
+  "mobility_cases": [
+    {
+      "label": "work",
+      "theta": -0.06,
+      "work_availability": 1.0
+    }
+  ],
+  "cases": [
+    "work_access_40",
+    "work_access_86",
+    "base200_40",
+    "base200_86",
+    "base250_40",
+    "base250_86"
+  ],
+  "interpretation": "Dieselben Fahrten und Heimaufenthalte wie bei der Referenz. Bei Standzeit am Arbeitsplatz 11 kW AC-Angebot, begrenzt durch Batteriekapazität. Bei gleichzeitigem externem Angebot gilt das Maximum. Durchgängiger Zugang am Arbeitsplatz ist ein oberer Zugangsfall.",
+  "base_stress_factors": [
+    2.0,
+    2.5
+  ],
+  "base_stress_reason": "Die Trafospitze des Piloten lag bei etwa 35 %. Skalierungen von 0,75 und 1,25 decken überwiegend geringe Lasten ab. Faktoren 2 und 2,5 prüfen die Reserve bei höherer Grundlast. Das Modell enthält weder eine Quartiersprognose noch zusätzliche Wärmepumpen. Erweiterung nach dem Fall mit geringem Fahrbedarf.",
+  "extreme_blocks": [
+    {
+      "label": "annual_net_demand_peak_week",
+      "grid_start": "2016-12-05",
+      "vehicle_start": "2017-12-04"
+    },
+    {
+      "label": "annual_net_export_peak_week",
+      "grid_start": "2016-05-23",
+      "vehicle_start": "2017-05-22"
+    }
+  ],
+  "extreme_selection": "Wochen mit den Basisprofil-Extrema des EV-freien Piloten: höchster Bezug am 10.12.2016, höchste Rückspeisung am 29.05.2016. Ganze Wochen ab Montag, saisonal und nach Wochentag gepaart. Eigene 14-Tage-Auswertung neben den 28 saisonalen Tagen.",
+  "extreme_cases": [
+    {
+      "label": "extreme_base_0",
+      "mobility": "reference",
+      "count": 0,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_low_86",
+      "mobility": "low",
+      "count": 86,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_reference_40",
+      "mobility": "reference",
+      "count": 40,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_reference_86",
+      "mobility": "reference",
+      "count": 86,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_high_40",
+      "mobility": "high",
+      "count": 40,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_high_86",
+      "mobility": "high",
+      "count": 86,
+      "base": 1.0
+    },
+    {
+      "label": "extreme_base250_86",
+      "mobility": "reference",
+      "count": 86,
+      "base": 2.5
+    }
+  ],
+  "year_screen": "Ungesteuerter symmetrischer AC-Scan aller vollständigen SimBench-Wochen 2016 ohne Zeitumstellung. Fahrzeugwochen 364 Tage später. Vier 86-EV-Fälle: geringer, mittlerer, hoher Fahrbedarf und mittlerer mit Basis ×2,5. Kritische Trafo-, Leitungs- und Spannungswochen werden für die Steuerung ausgewählt. Keine Jahreswahrscheinlichkeit.",
+  "controller_algorithm": "Der AC-Lastfluss prüft die gemeinsame Leistungsgrenze der betroffenen Abgänge per Bisektion zwischen 4,2 und 11 kW mit 0,1 kW Auflösung. Genügt 4,2 kW nicht, wird die Verletzung ausgewiesen. Ideale vollständige Zustandskenntnis ohne Verzug. Hysterese, Ziel und Entscheidungskriterien bleiben erhalten."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "label": "purpose42",
+    "status": "input_rejected",
+    "vehicles_requested": 86,
+    "vehicles_captured_before_failure": 45,
+    "seed": 1042,
+    "theta": -0.06,
+    "variant": "42_ridesharing",
+    "reason": "Positive Energie bei städtischer Schnellladung überschneidet sich mit der folgenden Fahrt um eine Viertelstunde. Der genaue Leistungsverlauf bestätigt die Überlappung. Zeitstempel und Energie bleiben unverändert.",
+    "failed_raw_sha256": "4802b1f2f66dca85a392caf1bbbc6c27e1bfc238c3b43e07abbdf48a56a9a87d",
+    "evidence_events": "results/generated/simbev_scenarios/study_purpose42/full_events_044.csv",
+    "evidence_grid": "results/generated/simbev_scenarios/study_purpose42/full_grid_044.json",
+    "event_start": 13902,
+    "next_drive_start": 13906,
+    "charging_end": 13907
+  }
+]

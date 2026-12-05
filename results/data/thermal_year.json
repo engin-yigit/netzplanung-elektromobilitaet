@@ -1,0 +1,235 @@
+{
+  "network": "1-LV-rural2--0-sw",
+  "transformer_kva": 250,
+  "base_pq_scale": 2.5,
+  "loss_ratio": 3.7500000000000004,
+  "ambient_c": 35.0,
+  "warmup_hours_per_section": 24.0,
+  "portable_loads": "data/thermal_loads.npz",
+  "cases": [
+    {
+      "seed": 1042,
+      "threshold": 1.0,
+      "source": "results/generated/year_screen/field_1042_100.csv",
+      "loading_float64_le_sha256": "4c81c91cc15ae9ab3533863b238ba7801f0728785a72703e0be161520155fbfe",
+      "sections": [
+        {
+          "start": "2016-01-04T00:00:00+01:00",
+          "end": "2016-03-21T00:00:00+01:00",
+          "input_steps": 7392,
+          "evaluated_steps": 7296
+        },
+        {
+          "start": "2016-03-28T00:00:00+02:00",
+          "end": "2016-10-24T00:00:00+02:00",
+          "input_steps": 20160,
+          "evaluated_steps": 20064
+        },
+        {
+          "start": "2016-10-31T00:00:00+01:00",
+          "end": "2016-12-26T00:00:00+01:00",
+          "input_steps": 5376,
+          "evaluated_steps": 5280
+        }
+      ],
+      "evaluated_steps": 32640,
+      "hotspot_peak": {
+        "time": "2016-01-22T17:00:00+01:00",
+        "load_interval_start": "2016-01-22T16:45:00+01:00",
+        "rise_k": 65.80943438939778,
+        "temperature_c": 100.80943438939778,
+        "top_oil_rise_k": 41.66278922722064,
+        "winding_over_oil_k": 24.14664516217713,
+        "loading_percent": 103.20744713200452,
+        "previous_loading_percent": 98.45071201964052,
+        "preceding_6h_mean_percent": 72.14620495217473,
+        "preceding_12h_mean_percent": 60.93995448348943
+      },
+      "top_oil_peak": {
+        "time": "2016-01-22T17:30:00+01:00",
+        "rise_k": 42.50083356193905,
+        "temperature_c": 77.50083356193905
+      },
+      "at_max_load_interval_end": {
+        "time": "2016-03-09T17:30:00+01:00",
+        "load_interval_start": "2016-03-09T17:15:00+01:00",
+        "rise_k": 62.234322787931475,
+        "temperature_c": 97.23432278793148,
+        "top_oil_rise_k": 32.83414722019202,
+        "winding_over_oil_k": 29.40017556773945,
+        "loading_percent": 117.66021113487908,
+        "previous_loading_percent": 64.25560266233053,
+        "preceding_6h_mean_percent": 51.44300579906417,
+        "preceding_12h_mean_percent": 45.49767000343031
+      }
+    },
+    {
+      "seed": 1042,
+      "threshold": 0.85,
+      "source": "results/generated/year_screen/field_1042_85.csv",
+      "loading_float64_le_sha256": "e2678ab0e6890071247fbc54f38adf4480fb934b66a7c723f3007bb87314b7e2",
+      "sections": [
+        {
+          "start": "2016-01-04T00:00:00+01:00",
+          "end": "2016-03-21T00:00:00+01:00",
+          "input_steps": 7392,
+          "evaluated_steps": 7296
+        },
+        {
+          "start": "2016-03-28T00:00:00+02:00",
+          "end": "2016-10-24T00:00:00+02:00",
+          "input_steps": 20160,
+          "evaluated_steps": 20064
+        },
+        {
+          "start": "2016-10-31T00:00:00+01:00",
+          "end": "2016-12-26T00:00:00+01:00",
+          "input_steps": 5376,
+          "evaluated_steps": 5280
+        }
+      ],
+      "evaluated_steps": 32640,
+      "hotspot_peak": {
+        "time": "2016-12-24T13:45:00+01:00",
+        "load_interval_start": "2016-12-24T13:30:00+01:00",
+        "rise_k": 67.42008869479753,
+        "temperature_c": 102.42008869479753,
+        "top_oil_rise_k": 39.574288090250015,
+        "winding_over_oil_k": 27.845800604547506,
+        "loading_percent": 113.07323376231395,
+        "previous_loading_percent": 96.19868983468957,
+        "preceding_6h_mean_percent": 64.9761649047972,
+        "preceding_12h_mean_percent": 44.772572754056455
+      },
+      "top_oil_peak": {
+        "time": "2016-01-27T19:15:00+01:00",
+        "rise_k": 42.064861850803894,
+        "temperature_c": 77.0648618508039
+      },
+      "at_max_load_interval_end": {
+        "time": "2016-12-24T13:45:00+01:00",
+        "load_interval_start": "2016-12-24T13:30:00+01:00",
+        "rise_k": 67.42008869479753,
+        "temperature_c": 102.42008869479753,
+        "top_oil_rise_k": 39.574288090250015,
+        "winding_over_oil_k": 27.845800604547506,
+        "loading_percent": 113.07323376231395,
+        "previous_loading_percent": 96.19868983468957,
+        "preceding_6h_mean_percent": 64.9761649047972,
+        "preceding_12h_mean_percent": 44.772572754056455
+      }
+    },
+    {
+      "seed": 2042,
+      "threshold": 1.0,
+      "source": "results/generated/year_screen/field_2042_100.csv",
+      "loading_float64_le_sha256": "7e5ca44a77d9be5bac44f7a110f986c5296727ac78f914ce8989ef42801b75e4",
+      "sections": [
+        {
+          "start": "2016-01-04T00:00:00+01:00",
+          "end": "2016-03-21T00:00:00+01:00",
+          "input_steps": 7392,
+          "evaluated_steps": 7296
+        },
+        {
+          "start": "2016-03-28T00:00:00+02:00",
+          "end": "2016-10-24T00:00:00+02:00",
+          "input_steps": 20160,
+          "evaluated_steps": 20064
+        },
+        {
+          "start": "2016-10-31T00:00:00+01:00",
+          "end": "2016-12-26T00:00:00+01:00",
+          "input_steps": 5376,
+          "evaluated_steps": 5280
+        }
+      ],
+      "evaluated_steps": 32640,
+      "hotspot_peak": {
+        "time": "2016-01-27T18:15:00+01:00",
+        "load_interval_start": "2016-01-27T18:00:00+01:00",
+        "rise_k": 72.1518075408568,
+        "temperature_c": 107.1518075408568,
+        "top_oil_rise_k": 42.85220780165968,
+        "winding_over_oil_k": 29.299599739197117,
+        "loading_percent": 116.35545190865267,
+        "previous_loading_percent": 115.98928065547496,
+        "preceding_6h_mean_percent": 73.79986871750826,
+        "preceding_12h_mean_percent": 59.42939304131331
+      },
+      "top_oil_peak": {
+        "time": "2016-01-27T19:00:00+01:00",
+        "rise_k": 43.7376150648807,
+        "temperature_c": 78.7376150648807
+      },
+      "at_max_load_interval_end": {
+        "time": "2016-01-27T18:15:00+01:00",
+        "load_interval_start": "2016-01-27T18:00:00+01:00",
+        "rise_k": 72.1518075408568,
+        "temperature_c": 107.1518075408568,
+        "top_oil_rise_k": 42.85220780165968,
+        "winding_over_oil_k": 29.299599739197117,
+        "loading_percent": 116.35545190865267,
+        "previous_loading_percent": 115.98928065547496,
+        "preceding_6h_mean_percent": 73.79986871750826,
+        "preceding_12h_mean_percent": 59.42939304131331
+      }
+    },
+    {
+      "seed": 2042,
+      "threshold": 0.85,
+      "source": "results/generated/year_screen/field_2042_85.csv",
+      "loading_float64_le_sha256": "bc74116e3c3b861cc517982f17400432abd2031fc138cd8b21f5173bdb8d0520",
+      "sections": [
+        {
+          "start": "2016-01-04T00:00:00+01:00",
+          "end": "2016-03-21T00:00:00+01:00",
+          "input_steps": 7392,
+          "evaluated_steps": 7296
+        },
+        {
+          "start": "2016-03-28T00:00:00+02:00",
+          "end": "2016-10-24T00:00:00+02:00",
+          "input_steps": 20160,
+          "evaluated_steps": 20064
+        },
+        {
+          "start": "2016-10-31T00:00:00+01:00",
+          "end": "2016-12-26T00:00:00+01:00",
+          "input_steps": 5376,
+          "evaluated_steps": 5280
+        }
+      ],
+      "evaluated_steps": 32640,
+      "hotspot_peak": {
+        "time": "2016-01-27T18:15:00+01:00",
+        "load_interval_start": "2016-01-27T18:00:00+01:00",
+        "rise_k": 73.13445310854142,
+        "temperature_c": 108.13445310854142,
+        "top_oil_rise_k": 43.48459755919427,
+        "winding_over_oil_k": 29.649855549347155,
+        "loading_percent": 117.30378912887387,
+        "previous_loading_percent": 113.36261074455933,
+        "preceding_6h_mean_percent": 73.92367270973337,
+        "preceding_12h_mean_percent": 59.649551789833595
+      },
+      "top_oil_peak": {
+        "time": "2016-01-27T19:00:00+01:00",
+        "rise_k": 44.968556788546465,
+        "temperature_c": 79.96855678854646
+      },
+      "at_max_load_interval_end": {
+        "time": "2016-01-27T18:15:00+01:00",
+        "load_interval_start": "2016-01-27T18:00:00+01:00",
+        "rise_k": 73.13445310854142,
+        "temperature_c": 108.13445310854142,
+        "top_oil_rise_k": 43.48459755919427,
+        "winding_over_oil_k": 29.649855549347155,
+        "loading_percent": 117.30378912887387,
+        "previous_loading_percent": 113.36261074455933,
+        "preceding_6h_mean_percent": 73.92367270973337,
+        "preceding_12h_mean_percent": 59.649551789833595
+      }
+    }
+  ]
+}

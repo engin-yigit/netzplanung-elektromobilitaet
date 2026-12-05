@@ -1,0 +1,3 @@
+# PDF generation dependencies. The scientific environment is defined in requirements.txt.
+reportlab==4.4.9
+pypdf==6.21.4

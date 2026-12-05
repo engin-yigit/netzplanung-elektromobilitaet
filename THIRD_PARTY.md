@@ -1,0 +1,21 @@
+# Quellen, Daten und Nutzungsbedingungen
+
+**Stand: 29.11.2026**
+
+Der projekteigene Code steht unter der [MIT-Lizenz](LICENSE). Die nachstehenden Quellen behalten ihre eigenen Nutzungsbedingungen. Die Downloadskripte prüfen die festgelegten Versionen und Prüfsummen. Roharchive und personenbezogene Einzelantworten werden außerhalb der Git-Dateiauswahl gehalten.
+
+| Quelle | Version/Abruf | Lizenz | Verwendung im Projekt | Nachweis |
+|---|---|---|---|---|
+| [SimBench](https://simbench.de/de/downloads/) | Paket 1.6.3 | ODbL 1.0 (Datenbank), DbCL 1.0 (Inhalte) | Ländliche Referenznetze, Betriebsmittel und Zeitreihen | [Paketversion](results/data/runtime_versions.json) · [Lizenzangaben](https://simbench.de/de/faq/) · [Meinecke et al.](https://www.mdpi.com/1996-1073/13/12/3290) |
+| [SimBEV, Reiner Lemoine Institut](https://github.com/rl-institut/simbev/tree/908037f042d046da6f77eb1dcea0f11d7311a012) | Commit `908037f` | MIT laut LICENSE der fixierten Quelle | Generator für bedingte Mobilitätsabläufe | [Quellenmanifest](data/simbev_manifest.json) |
+| [MiD-Wahrscheinlichkeiten für SimBEV](https://doi.org/10.5281/zenodo.7609683) | Zenodo 7609683 | ODbL laut Herausgeber | Regionale Verteilungen nach Wegezweck, veröffentlicht von Tim Röpcke / Reiner Lemoine Institut | [Quellenmanifest](data/simbev_manifest.json) |
+| [NOW / Nationale Leitstelle Ladeinfrastruktur](https://www.govdata.de/suche/daten/einfach-zu-hause-laden-studie-zum-ladeverhalten-von-privatpersonen-mit-elektrofahrzeug-und-eige) | Im Manifest fixierte Quelldateien | CC BY 4.0 | Selbstberichtete Fahrleistung und Ladeverhalten | [Quellenmanifest](data/now_manifest.json) · [Aggregierte Auswertung](results/data/now_survey_reference.json) |
+| [VDE FNN/BDEW, Leitfaden Versorgungsqualität](https://www.vde.com/resource/blob/2445462/cbc3eb577b35e9a75ed6b89e0cde5ab7/vde-fnn-leitfaden-versorgungsqualitaet-data.pdf#page=28) | Version 1.0, 11/2025, S. 28, Tabelle 2 | Publikation, verlinkt | Orientierung für das 0,90–1,10-pu-Screeningband | [Studienprotokoll](config/study.json) · [Methodik](METHODIK.md#netzgrenzen-regelung-und-temperatur) |
+| [VDE FNN, Gleichzeitigkeitsfaktoren](https://www.vde.com/resource/blob/2093294/83b3dc0e7879d628af87d9710ac829ed/01-studie-gleichzeitigkeitsfaktoren-kurzfassung-data.pdf) | Kurzfassung 2021 | Publikation, nur Kennwerte referenziert | Interpolation der Stützwerte für 11-kW-Ladepunkte, ländlicher Zuschlag separat | [Vergleichsergebnis](results/data/charging_coincidence.json) |
+| [Bundesnetzagentur, steuerbare Verbrauchseinrichtungen](https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html) | Öffentliches Informationsangebot | Verlinkt | Ausgangspunkt für die modellierte Mindestleistung von 4,2 kW bei idealisierter lokaler Regelung | [Studienprotokoll](config/study.json) |
+| [Netze BW, NETZlabor E-Mobility-Chaussee](https://assets.cdn.netze-bw.de/xytfb1vrn7of/LKFK7LIHxW9nYxFlS1QxC/e78f15c356240b943442f78c5a73383f/netzlabor-e-mobility-chaussee-abschlussbericht.pdf#page=25) | Abschlussbericht, S. 24–25, 29 und 38 | Publikation, nur Kennwerte referenziert | Kusterdingen, freie Ladephase mit saisonalen Sitzungsmitteln und Leistungsmix von acht Fahrzeugen. Batterieversuch separat. | [Kennwerte und Fundstellen](data/field_reference.json) |
+| [SP Energy Networks, Enhanced Transformer Ratings Tool](https://www.spenergynetworks.co.uk/userfiles/file/Enhanced_Transformer_Ratings_Tool_Application_Guide_Public_R0_29.pdf) | Anwendungshandbuch R0.29, § 2.2 | Verlinkt | Physikalische Interpretation und Beispielparameter für das thermische Modell | [Thermische Ergebnisse](results/data/thermal_year.json) |
+| [IEC 60076-7](https://webstore.iec.ch/en/publication/34351) | IEC 60076-7:2018, Ausgabe 2.0, § 6.3 und § 7.1 | Norm, über die IEC erhältlich | Momentane relative Alterung (Gl. (2), Tab. 1) und Vergleichstemperaturen (Tab. 2) | [Methodik](METHODIK.md) |
+| [Hein et al.](https://arxiv.org/html/2610.05916v2#S3.SS1) | arXiv:2610.05916v2, § III-A | Verlinkt | Literaturvergleich zum rural2-Netz | [Einordnung im README](README.md#fragestellung-und-vorgehen) |
+
+Die bereitgestellten Last- und Ergebnisreihen stammen aus Modellrechnungen. Messwerte aus Feldberichten sind als solche gekennzeichnet.

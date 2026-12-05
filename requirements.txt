@@ -1,0 +1,12 @@
+# Scientific and delivery-check dependencies for Python 3.11. Use the pinned Linux constraints.
+pandapower==3.4.0
+simbench==1.6.3
+pandas==2.3.3
+numpy==2.2.6
+requests==2.32.5
+numba==0.63.1
+openpyxl==3.1.5
+scipy==1.13.1
+matplotlib==3.10.8
+networkx==3.6.1
+pypdf==6.21.4

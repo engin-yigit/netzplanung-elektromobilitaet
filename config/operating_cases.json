@@ -1,0 +1,91 @@
+{
+  "fleets": {
+    "seeds": [1042, 2042],
+    "vehicle_count": 86,
+    "start_thresholds": [1.0, 0.85],
+    "reference_variant": "41_private"
+  },
+  "field_comparison": {
+    "networks": ["1-LV-rural2--0-sw", "1-LV-rural3--0-sw"],
+    "weeks": [
+      ["2016-03-07", "2017-03-06"],
+      ["2016-08-08", "2017-08-07"]
+    ],
+    "base_scales": [1.0, 2.5],
+    "charger_mix_seed": 42,
+    "charger_mix_repetitions": 10,
+    "first_summer_month": 4,
+    "last_summer_month": 9,
+    "evening_start_hour": 19,
+    "evening_end_hour": 23
+  },
+  "stress_case": {
+    "base_scale": 2.5,
+    "pv_scale": 1.0,
+    "placement": "seed42",
+    "control_delay_steps": [0, 1]
+  },
+  "annual_scan": {
+    "first_grid_monday": "2016-01-04",
+    "last_grid_monday": "2016-12-26",
+    "vehicle_offset_days": 364
+  },
+  "base_study": {
+    "sensitivity_vehicle_counts": [40, 86],
+    "base_scale_variants": {"base075": 0.75, "base125": 1.25, "base200": 2.0, "base250": 2.5},
+    "no_pv_scale": 0.0,
+    "reduced_target_fraction": 0.8,
+    "reduced_start_threshold_fraction": 0.5,
+    "control_resolution_kw": 0.1,
+    "recovery_hours": 48,
+    "default_placement_seed": 42,
+    "alternate_placement_seed": 43,
+    "parallel_reinforcement_factor": 2,
+    "fnn_counts": [0, 4, 10, 20, 50, 150],
+    "fnn_factors": [1, 1, 0.6, 0.35, 0.26, 0.17],
+    "fnn_rural_multiplier": 1.2
+  },
+  "solver": {
+    "max_iterations": 50,
+    "load_assignment_tolerance_kw": 0.0000001,
+    "power_balance_tolerance_kw": 0.0001
+  },
+  "rated_current_search": {
+    "low_base_scale": 1.0,
+    "high_base_scale": 2.5,
+    "iterations": 18
+  },
+  "study_demand": {
+    "cached_event_start": "2016-11-27",
+    "storage_end_exclusive": "2018-01-02",
+    "distance_weight_scale_km": 20,
+    "minimum_probability_weight": 1e-300,
+    "workplace_offer_kw": 11.0,
+    "calibration_vehicle_count": 8,
+    "calibration_theta": [-0.9, -0.45, -0.15, 0, 0.15, 0.3, 0.5],
+    "calibration_refinements": {
+      "refine_low": -1.5,
+      "refine_mid": -0.06,
+      "refine_high": 0.07,
+      "final_low": -1.25,
+      "final_high": 0.095
+    }
+  },
+  "thermal": {
+    "ambient_c": 35.0,
+    "warmup_hours": 24,
+    "oil_time_constant_minutes": 180.0,
+    "winding_time_constant_minutes": 4.0,
+    "rated_oil_rise_k": 55,
+    "rated_winding_rise_k": 23,
+    "oil_exponent": 0.8,
+    "winding_exponent": 1.6
+  },
+  "tolerances": {
+    "current_rating_percentage_points": 0.000001,
+    "voltage_limit_pu": 0.0000001,
+    "positive_charging_kw": 0.00000001,
+    "rated_current_search_percentage_points": 0.001,
+    "transformer_drop_approximation_pu": 0.002
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "label": "original",
+    "test_only": "40 gleichzeitige Heimladeanforderungen bei 12 von 60 kWh zu Beginn (20 % Ladezustand), am Maximum der Grundlast. Technischer Integrationstest.",
+    "before": {
+      "trafo": 221.8902854771601,
+      "line": 131.87424541839567,
+      "umin": 0.8921353267334916,
+      "umax": 1.025,
+      "ev_kw": 440.0
+    },
+    "after": {
+      "trafo": 102.38568903371824,
+      "line": 60.93801885390688,
+      "umin": 0.9650036636434162,
+      "umax": 1.025,
+      "ev_kw": 167.99999999999994
+    },
+    "command_kw": 4.2,
+    "minimum_guaranteed_kw": 4.2,
+    "max_balance_error_kw": 4.5449755070592346e-13
+  },
+  {
+    "label": "two_parallel_transformers",
+    "test_only": "40 gleichzeitige Heimladeanforderungen bei 12 von 60 kWh zu Beginn (20 % Ladezustand), am Maximum der Grundlast. Technischer Integrationstest.",
+    "before": {
+      "trafo": 108.08057515568817,
+      "line": 128.0450359986412,
+      "umin": 0.9203953995136561,
+      "umax": 1.025,
+      "ev_kw": 440.0
+    },
+    "after": {
+      "trafo": 84.31485413523542,
+      "line": 99.6242346109506,
+      "umin": 0.9443972598093161,
+      "umax": 1.025,
+      "ev_kw": 329.5000000000002
+    },
+    "command_kw": 8.237499999999999,
+    "minimum_guaranteed_kw": 4.2,
+    "max_balance_error_kw": 6.418476861114186e-13
+  }
+]

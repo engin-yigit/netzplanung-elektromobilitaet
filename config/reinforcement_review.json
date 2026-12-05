@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-09",
+  "status": "Ergänzender Vergleich der Trafotypen bei unveränderten Entscheidungskriterien.",
+  "case": "critical_base250_all_86",
+  "replacement_std_type": "0.4 MVA 20/0.4 kV Dyn5 ASEA",
+  "parallel": 1,
+  "reason": "Einzelnen 400-kVA-Bibliothekstrafo mit zwei parallelen 250-kVA-Trafos vergleichen. Leistung und Topologie unterscheiden sich. Die Verbreitung in realen Stationen bleibt offen.",
+  "kept": "Dieselben acht kritischen Wochen, ursprüngliche Stufenstellung, NS-Leitungen, Last- und PV-Profile sowie Sofortladung"
+}

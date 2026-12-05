@@ -1,0 +1,13 @@
+{
+  "publisher": "Netze BW",
+  "study": "NETZlabor E-Mobility-Chaussee, Kusterdingen",
+  "phase": "Freies Laden",
+  "url": "https://assets.cdn.netze-bw.de/xytfb1vrn7of/LKFK7LIHxW9nYxFlS1QxC/e78f15c356240b943442f78c5a73383f/netzlabor-e-mobility-chaussee-abschlussbericht.pdf#page=25",
+  "source_pdf_pages_1_based": {"session_means": 25, "chargers": 29, "free_charging_peak_count": 24, "winter_battery_test_peak_count": 38},
+  "peak_charging_vehicles": {"Freies Laden": 4, "Zentraler Batteriespeicher, Winter": 6},
+  "charging_power_kw_per_vehicle": [4.6, 4.6, 4.6, 4.6, 11.0, 22.0, 22.0, 22.0],
+  "seasonal_session_means": {
+    "Sommer": {"ac_kwh": 11.3, "minutes": 115},
+    "Winter": {"ac_kwh": 12.3, "minutes": 152}
+  }
+}

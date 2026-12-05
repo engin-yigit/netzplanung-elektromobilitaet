@@ -1,0 +1,1220 @@
+{
+  "source_url": "https://www.govdata.de/suche/daten/einfach-zu-hause-laden-studie-zum-ladeverhalten-von-privatpersonen-mit-elektrofahrzeug-und-eige",
+  "source_files": {
+    "metadata.xlsx": {
+      "url": "https://d1269bxe5ubfat.cloudfront.net/Studie_privLIS/Studie-privLIS_Metadaten-mobilithek.xlsx",
+      "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+      "bytes": 79111,
+      "sha256": "698be0a69d16754acf4c6044d25481b9b82fd75f3b3619471fa3223d8383ad0f",
+      "status": "available_locally"
+    },
+    "survey.csv": {
+      "url": "https://d1269bxe5ubfat.cloudfront.net/Studie_privLIS/Studie-privLIS_Datensatz-mobilithek.csv",
+      "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+      "bytes": 33297525,
+      "sha256": "bf7d98c2309b348d64554189c9221daf4234fc2ae6711f3e69b1e2d9c8d16cb6",
+      "status": "available_locally"
+    }
+  },
+  "published_report_completed_responses": 51893,
+  "raw_csv_response_rows": 51894,
+  "raw_minus_published_response_count": 1,
+  "row_count_policy": "Alle Quellzeilen erhalten. Der Unterschied von einer Zeile zwischen Bericht und Export ist dokumentiert.",
+  "unit": "Eine Antwort zum Referenzfahrzeug je Fragebogen. Keine Gewichtung nach Fahrzeugpopulation.",
+  "scope": "Selbstauskunft von KfW-440-Geförderten 2022. Repräsentativität für heutige ländliche Flotten offen.",
+  "primary_group": "Eindeutig zugeordnetes BEV-Referenzfahrzeug und Wohnort im Gebäude der geförderten Wallbox",
+  "type_policy": "Antriebsangabe des Referenzfahrzeugs, ersatzweise eindeutige BEV-/PHEV-Haushaltszahlen. Fehlende Zahlen sind unbekannt. Gemischte Flotten ohne Referenz und Widersprüche bleiben ungeklärt.",
+  "mean_policy": "Konservative Intervallgrenzen aus den Antwortklassen. Keine Mittelwertschätzung über Klassenmitten.",
+  "matrix_policy": "Mehrfachantworten möglich. Nenner sind Befragte mit mindestens einer Auswahl. Vollständig leere Matrix bedeutet fehlend oder nicht gefragt.",
+  "privacy": "Postleitzahl, Personenkennung, Datumsfelder und Freitext werden weder gelesen noch exportiert. Keine Einzelergebnisse gespeichert.",
+  "data_quality": {
+    "rows": 51894,
+    "reference_type_counts": {
+      "BEV": 26821,
+      "PHEV": 11271,
+      "no_EV": 10605,
+      "unresolved": 3194,
+      "conflict_or_invalid": 3
+    },
+    "reference_type_basis_counts": {
+      "pure_household_fleet": 22945,
+      "explicit_reference_vehicle": 3876
+    },
+    "invalid_fleet_count_rows": 0,
+    "contradictory_reference_type_rows": 3,
+    "BEV_resident_unknown_pv": 117,
+    "BEV_resident_unknown_work_access": 70,
+    "BEV_reference_unknown_residence": 0,
+    "BEV_resident_missing_bev_count": 1,
+    "BEV_resident_missing_phev_count": 0,
+    "unrecognized_FAH6_rows": 0,
+    "unrecognized_FOL2_rows": 0,
+    "unrecognized_FPL8_rows": 0,
+    "unrecognized_FPL4[SQ001]_rows": 0,
+    "unrecognized_FF3Antrieb_rows": 0
+  },
+  "groups": {
+    "all_respondents": {
+      "respondents": 51894,
+      "valid_home_share_responses": 38097,
+      "missing_or_unrecognized_home_share_responses": 13797,
+      "home_share_category_counts": {
+        "0_to_25": 3896,
+        "over_25_to_50": 3167,
+        "over_50_to_75": 4302,
+        "over_75_to_90": 7691,
+        "over_90_to_100": 19041
+      },
+      "fraction_over_90_home": 0.4998031341050476,
+      "mean_self_estimated_share_bounds_pct": [
+        67.84759954852088,
+        83.33175840617372
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 38085,
+        "missing_or_invalid_responses": 13809,
+        "zero_mileage_responses": 18,
+        "quantiles": {
+          "p10": 7000.0,
+          "median": 13000.0,
+          "p90": 25000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 37743,
+        "counts": {
+          "Täglich oder fast täglich": 12665,
+          "Mehr als einmal pro Woche": 13756,
+          "Einmal pro Woche": 6806,
+          "Ein bis dreimal pro Monat": 3509,
+          "Einmal pro Monat": 930,
+          "Nie": 77
+        },
+        "not_answered_or_not_asked": 14151
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 37743,
+        "not_answered_or_not_asked": 14151,
+        "selected_counts": {
+          "06_10": 3345,
+          "10_12": 9130,
+          "12_15": 14178,
+          "15_18": 16639,
+          "18_21": 18115,
+          "21_24": 12123,
+          "00_06": 9557
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08862570542882124,
+          "10_12": 0.24189916010915932,
+          "12_15": 0.37564581511803513,
+          "15_18": 0.4408499589327822,
+          "18_21": 0.47995654823410966,
+          "21_24": 0.3211986328590732,
+          "00_06": 0.25321251622817476
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 37743,
+        "not_answered_or_not_asked": 14151,
+        "selected_counts": {
+          "below_10": 8504,
+          "10_to_below_20": 13665,
+          "20_to_below_50": 20339,
+          "50_to_below_80": 11169,
+          "80_to_below_100": 5053
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.22531330312905704,
+          "10_to_below_20": 0.36205389078769573,
+          "20_to_below_50": 0.5388813819781152,
+          "50_to_below_80": 0.2959224227008982,
+          "80_to_below_100": 0.13387912990488302
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 37743,
+        "not_answered_or_not_asked": 14151,
+        "selected_counts": {
+          "full_80_to_100": 30965,
+          "top_up": 12306
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.8204170309726306,
+          "top_up": 0.32604721405293696
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_reference_resident": {
+      "respondents": 26821,
+      "valid_home_share_responses": 26821,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 2630,
+        "over_25_to_50": 2120,
+        "over_50_to_75": 3027,
+        "over_75_to_90": 5986,
+        "over_90_to_100": 13058
+      },
+      "fraction_over_90_home": 0.4868573132992804,
+      "mean_self_estimated_share_bounds_pct": [
+        68.17493754893553,
+        83.6402445844674
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 26810,
+        "missing_or_invalid_responses": 11,
+        "zero_mileage_responses": 11,
+        "quantiles": {
+          "p10": 6000.0,
+          "median": 12000.0,
+          "p90": 25000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 26589,
+        "counts": {
+          "Täglich oder fast täglich": 5862,
+          "Mehr als einmal pro Woche": 10646,
+          "Einmal pro Woche": 6125,
+          "Ein bis dreimal pro Monat": 3133,
+          "Einmal pro Monat": 788,
+          "Nie": 35
+        },
+        "not_answered_or_not_asked": 232
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 26589,
+        "not_answered_or_not_asked": 232,
+        "selected_counts": {
+          "06_10": 2230,
+          "10_12": 6944,
+          "12_15": 10917,
+          "15_18": 12287,
+          "18_21": 11726,
+          "21_24": 8433,
+          "00_06": 6913
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08386926924668096,
+          "10_12": 0.2611606303358532,
+          "12_15": 0.4105833239309489,
+          "15_18": 0.46210839068787846,
+          "18_21": 0.44100943999398245,
+          "21_24": 0.31716123208845765,
+          "00_06": 0.25999473466471096
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 26589,
+        "not_answered_or_not_asked": 232,
+        "selected_counts": {
+          "below_10": 2899,
+          "10_to_below_20": 8910,
+          "20_to_below_50": 16022,
+          "50_to_below_80": 8778,
+          "80_to_below_100": 3219
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.10903005002068525,
+          "10_to_below_20": 0.33510098160893603,
+          "20_to_below_50": 0.6025800142916243,
+          "50_to_below_80": 0.330136522622137,
+          "80_to_below_100": 0.12106510210989507
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 26589,
+        "not_answered_or_not_asked": 232,
+        "selected_counts": {
+          "full_80_to_100": 20490,
+          "top_up": 10125
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7706194290872165,
+          "top_up": 0.3807965700101546
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "PHEV_reference_resident": {
+      "respondents": 11271,
+      "valid_home_share_responses": 11271,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 1265,
+        "over_25_to_50": 1047,
+        "over_50_to_75": 1274,
+        "over_75_to_90": 1705,
+        "over_90_to_100": 5980
+      },
+      "fraction_over_90_home": 0.5305651672433679,
+      "mean_self_estimated_share_bounds_pct": [
+        67.07035755478663,
+        82.5991482565877
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 11269,
+        "missing_or_invalid_responses": 2,
+        "zero_mileage_responses": 7,
+        "quantiles": {
+          "p10": 8000.0,
+          "median": 15000.0,
+          "p90": 30000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 11149,
+        "counts": {
+          "Täglich oder fast täglich": 6799,
+          "Mehr als einmal pro Woche": 3110,
+          "Einmal pro Woche": 681,
+          "Ein bis dreimal pro Monat": 375,
+          "Einmal pro Monat": 142,
+          "Nie": 42
+        },
+        "not_answered_or_not_asked": 122
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 11149,
+        "not_answered_or_not_asked": 122,
+        "selected_counts": {
+          "06_10": 1114,
+          "10_12": 2185,
+          "12_15": 3259,
+          "15_18": 4351,
+          "18_21": 6386,
+          "21_24": 3687,
+          "00_06": 2641
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.09991927527132478,
+          "10_12": 0.19598170239483362,
+          "12_15": 0.29231321194725984,
+          "15_18": 0.3902592160731904,
+          "18_21": 0.5727867970221544,
+          "21_24": 0.3307023051394744,
+          "00_06": 0.23688223159027716
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 11149,
+        "not_answered_or_not_asked": 122,
+        "selected_counts": {
+          "below_10": 5604,
+          "10_to_below_20": 4753,
+          "20_to_below_50": 4314,
+          "50_to_below_80": 2389,
+          "80_to_below_100": 1831
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.5026459772176877,
+          "10_to_below_20": 0.4263162615481209,
+          "20_to_below_50": 0.3869405327832093,
+          "50_to_below_80": 0.21427930756121624,
+          "80_to_below_100": 0.1642299757825814
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 11149,
+        "not_answered_or_not_asked": 122,
+        "selected_counts": {
+          "full_80_to_100": 10470,
+          "top_up": 2179
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.939097676921697,
+          "top_up": 0.19544353753699883
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "single_BEV_resident": {
+      "respondents": 22945,
+      "valid_home_share_responses": 22945,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 2159,
+        "over_25_to_50": 1726,
+        "over_50_to_75": 2500,
+        "over_75_to_90": 4984,
+        "over_90_to_100": 11576
+      },
+      "fraction_over_90_home": 0.5045107866637611,
+      "mean_self_estimated_share_bounds_pct": [
+        69.02549575070822,
+        84.28568315537154
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 22936,
+        "missing_or_invalid_responses": 9,
+        "zero_mileage_responses": 9,
+        "quantiles": {
+          "p10": 6000.0,
+          "median": 12000.0,
+          "p90": 22000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 22760,
+        "counts": {
+          "Täglich oder fast täglich": 4756,
+          "Mehr als einmal pro Woche": 9166,
+          "Einmal pro Woche": 5322,
+          "Ein bis dreimal pro Monat": 2789,
+          "Einmal pro Monat": 698,
+          "Nie": 29
+        },
+        "not_answered_or_not_asked": 185
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 22760,
+        "not_answered_or_not_asked": 185,
+        "selected_counts": {
+          "06_10": 1837,
+          "10_12": 5866,
+          "12_15": 9294,
+          "15_18": 10466,
+          "18_21": 9994,
+          "21_24": 7210,
+          "00_06": 5814
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08071177504393673,
+          "10_12": 0.25773286467486817,
+          "12_15": 0.40834797891036906,
+          "15_18": 0.4598418277680141,
+          "18_21": 0.439103690685413,
+          "21_24": 0.31678383128295257,
+          "00_06": 0.2554481546572935
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 22760,
+        "not_answered_or_not_asked": 185,
+        "selected_counts": {
+          "below_10": 2354,
+          "10_to_below_20": 7553,
+          "20_to_below_50": 13779,
+          "50_to_below_80": 7440,
+          "80_to_below_100": 2685
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.10342706502636204,
+          "10_to_below_20": 0.3318541300527241,
+          "20_to_below_50": 0.6054042179261863,
+          "50_to_below_80": 0.3268892794376098,
+          "80_to_below_100": 0.1179701230228471
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 22760,
+        "not_answered_or_not_asked": 185,
+        "selected_counts": {
+          "full_80_to_100": 17628,
+          "top_up": 8517
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7745166959578207,
+          "top_up": 0.3742091388400703
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_yes_work_free": {
+      "respondents": 2294,
+      "valid_home_share_responses": 2294,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 736,
+        "over_25_to_50": 425,
+        "over_50_to_75": 369,
+        "over_75_to_90": 398,
+        "over_90_to_100": 366
+      },
+      "fraction_over_90_home": 0.15954664341761116,
+      "mean_self_estimated_share_bounds_pct": [
+        40.045771578029644,
+        60.917611159546645
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 2294,
+        "missing_or_invalid_responses": 0,
+        "zero_mileage_responses": 0,
+        "quantiles": {
+          "p10": 8000.0,
+          "median": 15000.0,
+          "p90": 30000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 2238,
+        "counts": {
+          "Täglich oder fast täglich": 460,
+          "Mehr als einmal pro Woche": 729,
+          "Einmal pro Woche": 502,
+          "Ein bis dreimal pro Monat": 350,
+          "Einmal pro Monat": 193,
+          "Nie": 4
+        },
+        "not_answered_or_not_asked": 56
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 2238,
+        "not_answered_or_not_asked": 56,
+        "selected_counts": {
+          "06_10": 178,
+          "10_12": 703,
+          "12_15": 1167,
+          "15_18": 1143,
+          "18_21": 794,
+          "21_24": 515,
+          "00_06": 431
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.07953529937444147,
+          "10_12": 0.31411974977658624,
+          "12_15": 0.5214477211796247,
+          "15_18": 0.5107238605898123,
+          "18_21": 0.354781054512958,
+          "21_24": 0.23011617515638963,
+          "00_06": 0.19258266309204647
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 2238,
+        "not_answered_or_not_asked": 56,
+        "selected_counts": {
+          "below_10": 427,
+          "10_to_below_20": 827,
+          "20_to_below_50": 1189,
+          "50_to_below_80": 775,
+          "80_to_below_100": 332
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.19079535299374442,
+          "10_to_below_20": 0.36952636282394996,
+          "20_to_below_50": 0.531277926720286,
+          "50_to_below_80": 0.34629133154602326,
+          "80_to_below_100": 0.1483467381590706
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 2238,
+        "not_answered_or_not_asked": 56,
+        "selected_counts": {
+          "full_80_to_100": 1402,
+          "top_up": 1198
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.6264521894548705,
+          "top_up": 0.5352993744414656
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_yes_work_paid": {
+      "respondents": 2661,
+      "valid_home_share_responses": 2661,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 170,
+        "over_25_to_50": 216,
+        "over_50_to_75": 351,
+        "over_75_to_90": 678,
+        "over_90_to_100": 1246
+      },
+      "fraction_over_90_home": 0.4682450206689215,
+      "mean_self_estimated_share_bounds_pct": [
+        69.87598647125141,
+        85.304396843292
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 2661,
+        "missing_or_invalid_responses": 0,
+        "zero_mileage_responses": 2,
+        "quantiles": {
+          "p10": 7000.0,
+          "median": 12500.0,
+          "p90": 25000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 2644,
+        "counts": {
+          "Täglich oder fast täglich": 841,
+          "Mehr als einmal pro Woche": 1138,
+          "Einmal pro Woche": 439,
+          "Ein bis dreimal pro Monat": 189,
+          "Einmal pro Monat": 35,
+          "Nie": 2
+        },
+        "not_answered_or_not_asked": 17
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 2644,
+        "not_answered_or_not_asked": 17,
+        "selected_counts": {
+          "06_10": 297,
+          "10_12": 1056,
+          "12_15": 1614,
+          "15_18": 1666,
+          "18_21": 928,
+          "21_24": 532,
+          "00_06": 493
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.11232980332829047,
+          "10_12": 0.39939485627836613,
+          "12_15": 0.6104387291981845,
+          "15_18": 0.630105900151286,
+          "18_21": 0.35098335854765506,
+          "21_24": 0.20121028744326777,
+          "00_06": 0.18645990922844174
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 2644,
+        "not_answered_or_not_asked": 17,
+        "selected_counts": {
+          "below_10": 359,
+          "10_to_below_20": 910,
+          "20_to_below_50": 1705,
+          "50_to_below_80": 1167,
+          "80_to_below_100": 454
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.13577912254160363,
+          "10_to_below_20": 0.3441754916792738,
+          "20_to_below_50": 0.6448562783661119,
+          "50_to_below_80": 0.4413767019667171,
+          "80_to_below_100": 0.17170953101361575
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 2644,
+        "not_answered_or_not_asked": 17,
+        "selected_counts": {
+          "full_80_to_100": 1940,
+          "top_up": 1309
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7337367624810892,
+          "top_up": 0.49508320726172467
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_yes_work_none": {
+      "respondents": 8508,
+      "valid_home_share_responses": 8508,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 285,
+        "over_25_to_50": 403,
+        "over_50_to_75": 707,
+        "over_75_to_90": 1935,
+        "over_90_to_100": 5178
+      },
+      "fraction_over_90_home": 0.6086036671368125,
+      "mean_self_estimated_share_bounds_pct": [
+        77.17089797837329,
+        90.76751292900799
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 8506,
+        "missing_or_invalid_responses": 2,
+        "zero_mileage_responses": 2,
+        "quantiles": {
+          "p10": 7000.0,
+          "median": 12000.0,
+          "p90": 20000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 8485,
+        "counts": {
+          "Täglich oder fast täglich": 2473,
+          "Mehr als einmal pro Woche": 3868,
+          "Einmal pro Woche": 1546,
+          "Ein bis dreimal pro Monat": 536,
+          "Einmal pro Monat": 53,
+          "Nie": 9
+        },
+        "not_answered_or_not_asked": 23
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 8485,
+        "not_answered_or_not_asked": 23,
+        "selected_counts": {
+          "06_10": 718,
+          "10_12": 3143,
+          "12_15": 5178,
+          "15_18": 5451,
+          "18_21": 2817,
+          "21_24": 1559,
+          "00_06": 1341
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08461991750147319,
+          "10_12": 0.37041838538597527,
+          "12_15": 0.6102533883323512,
+          "15_18": 0.6424278137890395,
+          "18_21": 0.33199764289923395,
+          "21_24": 0.18373600471420154,
+          "00_06": 0.15804360636417206
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 8485,
+        "not_answered_or_not_asked": 23,
+        "selected_counts": {
+          "below_10": 803,
+          "10_to_below_20": 2462,
+          "20_to_below_50": 5501,
+          "50_to_below_80": 3542,
+          "80_to_below_100": 1238
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.09463759575721863,
+          "10_to_below_20": 0.2901591043017089,
+          "20_to_below_50": 0.6483205657041838,
+          "50_to_below_80": 0.4174425456688273,
+          "80_to_below_100": 0.14590453741897466
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 8485,
+        "not_answered_or_not_asked": 23,
+        "selected_counts": {
+          "full_80_to_100": 6302,
+          "top_up": 3943
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7427224513847966,
+          "top_up": 0.4647024160282852
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_yes_work_not_employed": {
+      "respondents": 2205,
+      "valid_home_share_responses": 2205,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 81,
+        "over_25_to_50": 92,
+        "over_50_to_75": 231,
+        "over_75_to_90": 591,
+        "over_90_to_100": 1210
+      },
+      "fraction_over_90_home": 0.5487528344671202,
+      "mean_self_estimated_share_bounds_pct": [
+        75.77097505668934,
+        89.859410430839
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 2202,
+        "missing_or_invalid_responses": 3,
+        "zero_mileage_responses": 0,
+        "quantiles": {
+          "p10": 5000.0,
+          "median": 10000.0,
+          "p90": 18000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 2200,
+        "counts": {
+          "Täglich oder fast täglich": 441,
+          "Mehr als einmal pro Woche": 947,
+          "Einmal pro Woche": 504,
+          "Ein bis dreimal pro Monat": 268,
+          "Einmal pro Monat": 38,
+          "Nie": 2
+        },
+        "not_answered_or_not_asked": 5
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 2200,
+        "not_answered_or_not_asked": 5,
+        "selected_counts": {
+          "06_10": 133,
+          "10_12": 1019,
+          "12_15": 1661,
+          "15_18": 1247,
+          "18_21": 395,
+          "21_24": 252,
+          "00_06": 205
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.060454545454545455,
+          "10_12": 0.4631818181818182,
+          "12_15": 0.755,
+          "15_18": 0.5668181818181818,
+          "18_21": 0.17954545454545454,
+          "21_24": 0.11454545454545455,
+          "00_06": 0.09318181818181819
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 2200,
+        "not_answered_or_not_asked": 5,
+        "selected_counts": {
+          "below_10": 128,
+          "10_to_below_20": 479,
+          "20_to_below_50": 1356,
+          "50_to_below_80": 1046,
+          "80_to_below_100": 286
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.05818181818181818,
+          "10_to_below_20": 0.2177272727272727,
+          "20_to_below_50": 0.6163636363636363,
+          "50_to_below_80": 0.47545454545454546,
+          "80_to_below_100": 0.13
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 2200,
+        "not_answered_or_not_asked": 5,
+        "selected_counts": {
+          "full_80_to_100": 1604,
+          "top_up": 982
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7290909090909091,
+          "top_up": 0.44636363636363635
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_no_work_free": {
+      "respondents": 1885,
+      "valid_home_share_responses": 1885,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 762,
+        "over_25_to_50": 351,
+        "over_50_to_75": 282,
+        "over_75_to_90": 270,
+        "over_90_to_100": 220
+      },
+      "fraction_over_90_home": 0.11671087533156499,
+      "mean_self_estimated_share_bounds_pct": [
+        33.38196286472149,
+        55.19893899204244
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 1885,
+        "missing_or_invalid_responses": 0,
+        "zero_mileage_responses": 3,
+        "quantiles": {
+          "p10": 8000.0,
+          "median": 15000.0,
+          "p90": 30000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 1800,
+        "counts": {
+          "Täglich oder fast täglich": 243,
+          "Mehr als einmal pro Woche": 476,
+          "Einmal pro Woche": 440,
+          "Ein bis dreimal pro Monat": 373,
+          "Einmal pro Monat": 257,
+          "Nie": 11
+        },
+        "not_answered_or_not_asked": 85
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 1800,
+        "not_answered_or_not_asked": 85,
+        "selected_counts": {
+          "06_10": 151,
+          "10_12": 121,
+          "12_15": 148,
+          "15_18": 299,
+          "18_21": 1131,
+          "21_24": 1006,
+          "00_06": 841
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08388888888888889,
+          "10_12": 0.06722222222222222,
+          "12_15": 0.08222222222222222,
+          "15_18": 0.1661111111111111,
+          "18_21": 0.6283333333333333,
+          "21_24": 0.5588888888888889,
+          "00_06": 0.4672222222222222
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 1800,
+        "not_answered_or_not_asked": 85,
+        "selected_counts": {
+          "below_10": 378,
+          "10_to_below_20": 783,
+          "20_to_below_50": 883,
+          "50_to_below_80": 387,
+          "80_to_below_100": 191
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.21,
+          "10_to_below_20": 0.435,
+          "20_to_below_50": 0.4905555555555556,
+          "50_to_below_80": 0.215,
+          "80_to_below_100": 0.10611111111111111
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 1800,
+        "not_answered_or_not_asked": 85,
+        "selected_counts": {
+          "full_80_to_100": 1260,
+          "top_up": 711
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.7,
+          "top_up": 0.395
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_no_work_paid": {
+      "respondents": 1844,
+      "valid_home_share_responses": 1844,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 198,
+        "over_25_to_50": 170,
+        "over_50_to_75": 286,
+        "over_75_to_90": 411,
+        "over_90_to_100": 779
+      },
+      "fraction_over_90_home": 0.4224511930585683,
+      "mean_self_estimated_share_bounds_pct": [
+        64.79663774403471,
+        81.23101952277658
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 1843,
+        "missing_or_invalid_responses": 1,
+        "zero_mileage_responses": 0,
+        "quantiles": {
+          "p10": 7000.0,
+          "median": 12500.0,
+          "p90": 25000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 1824,
+        "counts": {
+          "Täglich oder fast täglich": 333,
+          "Mehr als einmal pro Woche": 688,
+          "Einmal pro Woche": 490,
+          "Ein bis dreimal pro Monat": 249,
+          "Einmal pro Monat": 62,
+          "Nie": 2
+        },
+        "not_answered_or_not_asked": 20
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 1824,
+        "not_answered_or_not_asked": 20,
+        "selected_counts": {
+          "06_10": 162,
+          "10_12": 150,
+          "12_15": 174,
+          "15_18": 437,
+          "18_21": 1148,
+          "21_24": 1006,
+          "00_06": 817
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08881578947368421,
+          "10_12": 0.08223684210526316,
+          "12_15": 0.09539473684210527,
+          "15_18": 0.23958333333333334,
+          "18_21": 0.6293859649122807,
+          "21_24": 0.5515350877192983,
+          "00_06": 0.4479166666666667
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 1824,
+        "not_answered_or_not_asked": 20,
+        "selected_counts": {
+          "below_10": 246,
+          "10_to_below_20": 725,
+          "20_to_below_50": 1048,
+          "50_to_below_80": 393,
+          "80_to_below_100": 157
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.13486842105263158,
+          "10_to_below_20": 0.39747807017543857,
+          "20_to_below_50": 0.5745614035087719,
+          "50_to_below_80": 0.21546052631578946,
+          "80_to_below_100": 0.08607456140350878
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 1824,
+        "not_answered_or_not_asked": 20,
+        "selected_counts": {
+          "full_80_to_100": 1560,
+          "top_up": 426
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.8552631578947368,
+          "top_up": 0.23355263157894737
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_no_work_none": {
+      "respondents": 5722,
+      "valid_home_share_responses": 5722,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 300,
+        "over_25_to_50": 349,
+        "over_50_to_75": 610,
+        "over_75_to_90": 1286,
+        "over_90_to_100": 3177
+      },
+      "fraction_over_90_home": 0.5552254456483747,
+      "mean_self_estimated_share_bounds_pct": [
+        73.6814051031108,
+        88.10555749737854
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 5719,
+        "missing_or_invalid_responses": 3,
+        "zero_mileage_responses": 3,
+        "quantiles": {
+          "p10": 6000.0,
+          "median": 12000.0,
+          "p90": 25000.0
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 5703,
+        "counts": {
+          "Täglich oder fast täglich": 936,
+          "Mehr als einmal pro Woche": 2269,
+          "Einmal pro Woche": 1649,
+          "Ein bis dreimal pro Monat": 757,
+          "Einmal pro Monat": 89,
+          "Nie": 3
+        },
+        "not_answered_or_not_asked": 19
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 5703,
+        "not_answered_or_not_asked": 19,
+        "selected_counts": {
+          "06_10": 482,
+          "10_12": 476,
+          "12_15": 607,
+          "15_18": 1489,
+          "18_21": 3580,
+          "21_24": 2909,
+          "00_06": 2333
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.08451692091881466,
+          "10_12": 0.08346484306505349,
+          "12_15": 0.10643520953883921,
+          "15_18": 0.26109065404173243,
+          "18_21": 0.627739786077503,
+          "21_24": 0.5100824127652113,
+          "00_06": 0.40908293880413815
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 5703,
+        "not_answered_or_not_asked": 19,
+        "selected_counts": {
+          "below_10": 477,
+          "10_to_below_20": 2192,
+          "20_to_below_50": 3327,
+          "50_to_below_80": 1127,
+          "80_to_below_100": 424
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.08364018937401367,
+          "10_to_below_20": 0.3843591092407505,
+          "20_to_below_50": 0.5833771699105734,
+          "50_to_below_80": 0.19761529019814134,
+          "80_to_below_100": 0.07434683499912327
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 5703,
+        "not_answered_or_not_asked": 19,
+        "selected_counts": {
+          "full_80_to_100": 5025,
+          "top_up": 1134
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.8811152025249869,
+          "top_up": 0.1988427143608627
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_pv_no_work_not_employed": {
+      "respondents": 1517,
+      "valid_home_share_responses": 1517,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 78,
+        "over_25_to_50": 90,
+        "over_50_to_75": 167,
+        "over_75_to_90": 372,
+        "over_90_to_100": 810
+      },
+      "fraction_over_90_home": 0.5339485827290705,
+      "mean_self_estimated_share_bounds_pct": [
+        73.43441001977587,
+        87.97297297297297
+      ],
+      "self_reported_annual_mileage_km": {
+        "valid_responses": 1515,
+        "missing_or_invalid_responses": 2,
+        "zero_mileage_responses": 0,
+        "quantiles": {
+          "p10": 5000.0,
+          "median": 10000.0,
+          "p90": 17300.00000000007
+        }
+      },
+      "home_frequency": {
+        "valid_responses": 1515,
+        "counts": {
+          "Täglich oder fast täglich": 98,
+          "Mehr als einmal pro Woche": 468,
+          "Einmal pro Woche": 507,
+          "Ein bis dreimal pro Monat": 387,
+          "Einmal pro Monat": 54,
+          "Nie": 1
+        },
+        "not_answered_or_not_asked": 2
+      },
+      "typical_home_charging_clock_bins": {
+        "respondents_with_any_selection": 1515,
+        "not_answered_or_not_asked": 2,
+        "selected_counts": {
+          "06_10": 85,
+          "10_12": 242,
+          "12_15": 313,
+          "15_18": 495,
+          "18_21": 836,
+          "21_24": 593,
+          "00_06": 385
+        },
+        "fraction_of_answering_respondents": {
+          "06_10": 0.056105610561056105,
+          "10_12": 0.15973597359735975,
+          "12_15": 0.2066006600660066,
+          "15_18": 0.32673267326732675,
+          "18_21": 0.5518151815181518,
+          "21_24": 0.3914191419141914,
+          "00_06": 0.25412541254125415
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_starting_soc_bins": {
+        "respondents_with_any_selection": 1515,
+        "not_answered_or_not_asked": 2,
+        "selected_counts": {
+          "below_10": 57,
+          "10_to_below_20": 459,
+          "20_to_below_50": 916,
+          "50_to_below_80": 290,
+          "80_to_below_100": 120
+        },
+        "fraction_of_answering_respondents": {
+          "below_10": 0.03762376237623762,
+          "10_to_below_20": 0.30297029702970296,
+          "20_to_below_50": 0.6046204620462046,
+          "50_to_below_80": 0.19141914191419143,
+          "80_to_below_100": 0.07920792079207921
+        },
+        "multiple_answers_allowed": true
+      },
+      "typical_home_charge_completion": {
+        "respondents_with_any_selection": 1515,
+        "not_answered_or_not_asked": 2,
+        "selected_counts": {
+          "full_80_to_100": 1262,
+          "top_up": 354
+        },
+        "fraction_of_answering_respondents": {
+          "full_80_to_100": 0.833003300330033,
+          "top_up": 0.23366336633663368
+        },
+        "multiple_answers_allowed": true
+      }
+    },
+    "BEV_resident_private_vehicle": {
+      "respondents": 21535,
+      "valid_home_share_responses": 21535,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 1404,
+        "over_25_to_50": 1409,
+        "over_50_to_75": 2241,
+        "over_75_to_90": 4897,
+        "over_90_to_100": 11584
+      },
+      "fraction_over_90_home": 0.5379150220571163,
+      "mean_self_estimated_share_bounds_pct": [
+        72.30601346644997,
+        86.9633155328535
+      ]
+    },
+    "BEV_resident_company_vehicle": {
+      "respondents": 5020,
+      "valid_home_share_responses": 5020,
+      "missing_or_unrecognized_home_share_responses": 0,
+      "home_share_category_counts": {
+        "0_to_25": 1201,
+        "over_25_to_50": 682,
+        "over_50_to_75": 740,
+        "over_75_to_90": 1016,
+        "over_90_to_100": 1381
+      },
+      "fraction_over_90_home": 0.2750996015936255,
+      "mean_self_estimated_share_bounds_pct": [
+        50.70517928286853,
+        69.55478087649402
+      ]
+    }
+  }
+}

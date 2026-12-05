@@ -1,0 +1,10 @@
+{
+  "study_extensions.json": {
+    "deutsch_sha256": "96743f4cff65641c032ce79b921d2bd467195f1478a0175da8b4b9dd34d69218",
+    "original_sha256": "63a69864d6c94c9d39cb2b35119ce19ac2868680a6b3b4e6439a6a3661a08b65"
+  },
+  "study.json": {
+    "deutsch_sha256": "eb708e75430e9d8ef049bf04a58dbba70ced6de1050278d609c5d7d8f08c5464",
+    "original_sha256": "cd58de85325af634b40ef0689b7186416e0d1393cfa131652fec62079ea3a4d4"
+  }
+}

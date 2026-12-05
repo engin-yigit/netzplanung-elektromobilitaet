@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 1042,
+    "threshold": 1.0,
+    "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+    "omitted_weeks": [
+      {
+        "grid_start": "2016-03-21",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-10-24",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-12-26",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      }
+    ],
+    "steps": 32928,
+    "violation_hours": 2.75,
+    "max_trafo_percent": 117.66021113487908,
+    "max_line_percent": 86.94948341270285,
+    "min_voltage_pu": 0.9452859025916546,
+    "max_voltage_pu": 1.0289303195405857,
+    "tight_voltage_hours": 0.25,
+    "max_ev_kw": 147.2933333333334,
+    "weeks_above_rating": 7,
+    "hours_above_rating": 2.75,
+    "peak_week": "2016-03-07",
+    "peak_grid_step": 6597,
+    "peak_vehicle_step": 9765,
+    "max_balance_error_kw": 6.162605148407607e-13
+  },
+  {
+    "seed": 1042,
+    "threshold": 0.85,
+    "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+    "omitted_weeks": [
+      {
+        "grid_start": "2016-03-21",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-10-24",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-12-26",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      }
+    ],
+    "steps": 32928,
+    "violation_hours": 2.75,
+    "max_trafo_percent": 113.07323376231395,
+    "max_line_percent": 85.97731415718144,
+    "min_voltage_pu": 0.9520996288427357,
+    "max_voltage_pu": 1.0294487187180474,
+    "tight_voltage_hours": 0.0,
+    "max_ev_kw": 143.0,
+    "weeks_above_rating": 7,
+    "hours_above_rating": 2.75,
+    "peak_week": "2016-12-19",
+    "peak_grid_step": 34422,
+    "peak_vehicle_step": 37590,
+    "max_balance_error_kw": 7.637120102987893e-13
+  },
+  {
+    "seed": 2042,
+    "threshold": 1.0,
+    "demand_sha256": "54b696b531ee36cc91d8af3b9bbef8e8700feb40778ec96e32c8d0ef55f800e3",
+    "omitted_weeks": [
+      {
+        "grid_start": "2016-03-21",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-10-24",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-12-26",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      }
+    ],
+    "steps": 32928,
+    "violation_hours": 2.0,
+    "max_trafo_percent": 116.35545190865267,
+    "max_line_percent": 90.58311821537893,
+    "min_voltage_pu": 0.9408349537176494,
+    "max_voltage_pu": 1.0293207195817924,
+    "tight_voltage_hours": 0.5,
+    "max_ev_kw": 131.7733333333334,
+    "weeks_above_rating": 4,
+    "hours_above_rating": 2.0,
+    "peak_week": "2016-01-25",
+    "peak_grid_step": 2568,
+    "peak_vehicle_step": 5736,
+    "max_balance_error_kw": 6.869504964868156e-13
+  },
+  {
+    "seed": 2042,
+    "threshold": 0.85,
+    "demand_sha256": "54b696b531ee36cc91d8af3b9bbef8e8700feb40778ec96e32c8d0ef55f800e3",
+    "omitted_weeks": [
+      {
+        "grid_start": "2016-03-21",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-10-24",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      },
+      {
+        "grid_start": "2016-12-26",
+        "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"
+      }
+    ],
+    "steps": 32928,
+    "violation_hours": 1.75,
+    "max_trafo_percent": 117.30378912887387,
+    "max_line_percent": 85.23515889541984,
+    "min_voltage_pu": 0.9487823883378342,
+    "max_voltage_pu": 1.0294017442261376,
+    "tight_voltage_hours": 0.25,
+    "max_ev_kw": 128.5866666666665,
+    "weeks_above_rating": 3,
+    "hours_above_rating": 1.75,
+    "peak_week": "2016-01-25",
+    "peak_grid_step": 2568,
+    "peak_vehicle_step": 5736,
+    "max_balance_error_kw": 6.637485699956258e-13
+  }
+]

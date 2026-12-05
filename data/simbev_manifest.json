@@ -1,0 +1,28 @@
+{
+  "reviewed": "2026-11-09",
+  "source_commit": "908037f042d046da6f77eb1dcea0f11d7311a012",
+  "source_url": "https://github.com/rl-institut/simbev/tree/908037f042d046da6f77eb1dcea0f11d7311a012",
+  "source_zip_sha256": "f750362faad051fa160c1201da2262262d62b2c3be37c3089f23b79bfc826210",
+  "code_license": "MIT laut LICENSE. Älterer AGPL-Klassifikator in setup.py weicht ab.",
+  "probability_source": "https://zenodo.org/records/7609683",
+  "probability_doi": "10.5281/zenodo.7609683",
+  "probability_license": "odc-odbl",
+  "probability_bytes": 3189075,
+  "probability_sha256": "eabb6f60698c6daac3d9c6f2104fb9dbc3410ccdbf6ee746b4e2076b4c557ed9",
+  "publisher_checksum": "md5:8bfc53615e5726463ee1d3ec31243142",
+  "runtime_status": "Fixierte Quellen ohne Installation ausgeführt und geprüft. Keine Änderung an den Quelldateien.",
+  "module_version_label": "2.0.0",
+  "setup_metadata_version_label": "1.0.0",
+  "data_schema_issue": "Wahrscheinlichkeitsdateien für 41_private und 42_ridesharing ergeben denselben Schlüssel. Getrennte Varianten verwenden.",
+  "output_semantics": "Ungeschnittene Ereignisse vor dem Export erfasst. Fehlende Reststandzeiten nach städtischer Schnellladung nur bei unverändertem Ladezustand und anschließender Fahrt rekonstruiert.",
+  "admission_summary": "Mechanik geprüft. Die geringe Streuung der Jahresfahrleistungen erlaubt keine Verallgemeinerung auf die Bevölkerung.",
+  "probability_creator": "Tim Röpcke / Reiner Lemoine Institut",
+  "source_defaults_carried_into_study": {
+    "base_vehicle_consumption_kwh_per_km": 0.1397,
+    "charging_start_soc_threshold": 0.8,
+    "minimum_soc": 0.2,
+    "winter_consumption_multiplier": 1.15,
+    "summer_consumption_multiplier": 0.95,
+    "behavior_parameters_status": "Quellenannahmen ohne Kalibrierung an NOW"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "purpose": "Eignungsprüfung der Mobilitätsquelle. Die Netzkapazität wird im Hauptversuch untersucht.",
+  "source_commit": "908037f042d046da6f77eb1dcea0f11d7311a012",
+  "region": "LR_Klein",
+  "vehicles": 60,
+  "seed": 42,
+  "evaluation_start": "2017-01-01",
+  "evaluation_end_exclusive": "2018-01-01",
+  "simulation_start": "2016-12-04",
+  "simulation_end": "2018-01-01",
+  "step_minutes": 15,
+  "charging_efficiency": 0.9,
+  "vehicle_type": "bev_mini",
+  "capacity_kwh": 60.0,
+  "vehicle_acceptance_kw": 11.0,
+  "home_station_kw": 11.0,
+  "home_availability": 1.0,
+  "work_availability": 0.0,
+  "purpose4_variants": ["41_private", "42_ridesharing"],
+  "purpose4_policy": "Distanz-, Geschwindigkeits- und Standzeitdaten zweier Untertypen erhalten im Quellcode denselben Schlüssel. Beide Varianten getrennt prüfen, ohne angenommene Mischgewichte oder Überschreiben nach Dateireihenfolge.",
+  "population_status": "Generische private BEV-Flotte für den Quellentest. Parameter und Klassenanteile bilden keine deutsche Flottenstatistik.",
+  "source_output_policy": "Ereignisse vor dem Standardexport übernehmen, da dieser Anlaufzeit, Distanz und Fahrtziel abschneidet. Quellcode unverändert belassen.",
+  "checks": {
+    "full_history_balance_tolerance_kwh": 0.05,
+    "soc_rounding_allowance": 0.0002,
+    "charge_energy_rounding_tolerance_kwh": 0.0011,
+    "determinism": "Gleichen Zufallsstartwert wiederholen und Prüfsummen der Ereignisdateien vergleichen.",
+    "diversity": "Jahresfahrleistung mit der NOW-Referenz vergleichen. Keine automatische Anpassung an Bevölkerungsanteile oder Netzspitzen."
+  }
+}

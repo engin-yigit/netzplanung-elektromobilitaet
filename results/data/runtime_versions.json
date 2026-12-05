@@ -1,0 +1,20 @@
+{
+  "python": "3.11",
+  "packages": {
+    "pandapower": "3.4.0",
+    "simbench": "1.6.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "matplotlib": "3.10.8",
+    "numba": "0.63.1",
+    "networkx": "3.6.1",
+    "requests": "2.32.5",
+    "openpyxl": "3.1.5"
+  },
+  "document_runtime": {
+    "python": "3.12.14",
+    "reportlab": "4.4.9",
+    "pypdf": "6.21.4"
+  }
+}

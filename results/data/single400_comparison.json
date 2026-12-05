@@ -1,0 +1,43 @@
+{
+  "purpose": "Einzeltrafo aus der Typbibliothek als technische Alternative. Standortplanung und Kostenoptimum bleiben offen.",
+  "same_case": "critical_base250_all_86",
+  "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+  "critical_case_sha256": "af45d26698d873e3e79002340999e7075f18c5922e9b510801e1aa35f9ca756b",
+  "std_type": "0.4 MVA 20/0.4 kV Dyn5 ASEA",
+  "original_parameters": {
+    "sn_mva": 0.25,
+    "vn_hv_kv": 20.0,
+    "vn_lv_kv": 0.4,
+    "vk_percent": 6.0,
+    "vkr_percent": 1.32,
+    "pfe_kw": 0.88,
+    "i0_percent": 0.35201,
+    "shift_degree": 150.0,
+    "tap_pos": 0.0
+  },
+  "replacement_parameters": {
+    "sn_mva": 0.4,
+    "vn_hv_kv": 20.0,
+    "vn_lv_kv": 0.4,
+    "vk_percent": 6.0,
+    "vkr_percent": 1.2,
+    "pfe_kw": 1.2,
+    "i0_percent": 0.30001,
+    "shift_degree": 150.0,
+    "tap_pos": 0.0
+  },
+  "unchanged": "Ursprüngliche Betriebsstufe, NS-Leitungen, Last, Erzeugung und Ladepunktzuordnung bei ungesteuerter Ladung",
+  "summary": {
+    "steps": 5376,
+    "violation_hours": 0.0,
+    "max_trafo_percent": 72.92298980687467,
+    "max_line_percent": 86.04478734697729,
+    "min_voltage_pu": 0.9591378807608885,
+    "max_voltage_pu": 1.0291427486367957,
+    "tight_voltage_hours": 0.0,
+    "max_ev_kw": 146.77333333333337
+  },
+  "converged_load_flows": 5376,
+  "max_grid_balance_error_kw": 5.139118297581291e-13,
+  "service": "Dieselbe ungesteuerte Lade- und Batteriehistorie ohne zusätzlichen Verzug"
+}

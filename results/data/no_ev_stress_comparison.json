@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-19",
+  "scope": "Dieselben acht kritischen Wochen mit 5.376 gepaarten Viertelstunden. Der EV-freie Vergleich umfasst diese Wochen.",
+  "condition": {
+    "network_code": "1-LV-rural2--0-sw",
+    "base_pq_scale": 2.5,
+    "pv_scale": 1.0,
+    "ev_count_original": 86,
+    "ev_count_comparison": 0
+  },
+  "source_csv_sha256": "fcf5dc8b8131d3e1d4da866e09145531be4c60fa5ba416f83255b91beaebfb45",
+  "blocks": [
+    "critical_2016-03-07",
+    "critical_2016-01-25",
+    "critical_2016-12-12",
+    "critical_2016-08-08",
+    "violation_2016-01-18",
+    "violation_2016-02-01",
+    "violation_2016-11-28",
+    "violation_2016-12-19"
+  ],
+  "no_ev": {
+    "steps": 5376,
+    "violation_hours": 0.0,
+    "max_trafo_percent": 87.33017415700067,
+    "max_line_percent": 76.18012333407358,
+    "min_voltage_pu": 0.9651641367054601,
+    "max_voltage_pu": 1.028930319446624,
+    "tight_voltage_hours": 0.0,
+    "max_ev_kw": 0.0
+  },
+  "original_86_ev": {
+    "steps": 5376,
+    "violation_hours": 2.75,
+    "max_trafo_percent": 117.6602111349284,
+    "max_line_percent": 86.94948341279968,
+    "min_voltage_pu": 0.9452859025917768,
+    "max_voltage_pu": 1.0289303195404758,
+    "tight_voltage_hours": 0.25,
+    "max_ev_kw": 146.77333333333337
+  },
+  "at_86_ev_trafo_peak": {
+    "original": {
+      "block": "critical_2016-03-07",
+      "vehicle_step": 9765,
+      "grid_step": 6597,
+      "trafo_percent": 117.6602111349284,
+      "min_voltage_pu": 0.959907029981816,
+      "ev_kw": 146.77333333333337
+    },
+    "no_ev": {
+      "block": "critical_2016-03-07",
+      "vehicle_step": 9765,
+      "grid_step": 6597,
+      "trafo_percent": 56.99632527803189,
+      "min_voltage_pu": 0.9975090125476671,
+      "ev_kw": 0.0
+    },
+    "paired_trafo_difference_percentage_points": 60.66388585689651
+  },
+  "at_86_ev_voltage_min": {
+    "original": {
+      "block": "critical_2016-12-12",
+      "vehicle_step": 36646,
+      "grid_step": 33478,
+      "trafo_percent": 104.47641392242728,
+      "min_voltage_pu": 0.9452859025917768,
+      "ev_kw": 83.0133333333333
+    },
+    "no_ev": {
+      "block": "critical_2016-12-12",
+      "vehicle_step": 36646,
+      "grid_step": 33478,
+      "trafo_percent": 71.15241528966327,
+      "min_voltage_pu": 0.9775392094903544,
+      "ev_kw": 0.0
+    },
+    "paired_min_voltage_difference_pu": 0.03225330689857764
+  },
+  "no_ev_extrema": {
+    "max_trafo": {
+      "block": "critical_2016-01-25",
+      "vehicle_step": 5735,
+      "grid_step": 2567,
+      "trafo_percent": 87.33017415700067,
+      "min_voltage_pu": 0.969288236500034,
+      "ev_kw": 0.0
+    },
+    "min_voltage": {
+      "block": "violation_2016-01-18",
+      "vehicle_step": 5224,
+      "grid_step": 2056,
+      "trafo_percent": 83.2424128038154,
+      "min_voltage_pu": 0.9651641367054601,
+      "ev_kw": 0.0
+    }
+  },
+  "thresholds": {
+    "no_ev_nameplate_exceedance_hours": 0.0,
+    "original_nameplate_exceedance_hours": 2.75,
+    "no_ev_below_0_95_pu_hours": 0.0,
+    "original_below_0_95_pu_hours": 0.25
+  },
+  "checks": {
+    "paired_steps": 5376,
+    "converged_ac_flows": 5380,
+    "fresh_full_ac_extrema_checks": 4,
+    "max_fresh_extrema_metric_difference": 5.508417189048487e-08,
+    "max_grid_balance_error_kw": 4.388850394221322e-13,
+    "original_zero_ev_request_steps": 1765,
+    "max_zero_request_metric_difference": 1.7934636893812694e-05
+  },
+  "interpretation": "Modellunterschied unter sonst gleichen Bedingungen im selben Zeitschritt. Keine Bevölkerungsprognose oder lineare Zerlegung."
+}

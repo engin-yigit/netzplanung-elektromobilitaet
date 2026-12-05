@@ -1,0 +1,1105 @@
+[
+  {
+    "seed": 1042,
+    "threshold": 1.0,
+    "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+    "weeks": [
+      {
+        "week": "2016-01-18",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.75,
+          "max_trafo_percent": 103.20744713200452,
+          "max_line_percent": 80.85743055534594,
+          "min_voltage_pu": 0.9629607565852908,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 108.88000000000004
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.91297398258678,
+            "max_line_percent": 80.40204225787564,
+            "min_voltage_pu": 0.963350825642198,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 108.88000000000004
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.75,
+            "max_trafo_percent": 103.31590544399951,
+            "max_line_percent": 80.85743055524259,
+            "min_voltage_pu": 0.9629607565853838,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 108.88000000000004
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.957534291557685,
+          "max_line_percent": 80.04928528695012,
+          "min_voltage_pu": 0.9730102931833022,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 108.88000000000004
+        }
+      },
+      {
+        "week": "2016-01-25",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 100.95702803781056,
+          "max_line_percent": 86.94948341270285,
+          "min_voltage_pu": 0.9552652781616456,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 90.44
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.17929687499999858,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.95239280369906,
+            "max_line_percent": 86.9494834126712,
+            "min_voltage_pu": 0.9552652781616174,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 90.44
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.17929687499999858,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 100.95702803624766,
+            "max_line_percent": 86.94948341276081,
+            "min_voltage_pu": 0.9552652781615988,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 90.44
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 62.382063780228656,
+          "max_line_percent": 86.04478734717034,
+          "min_voltage_pu": 0.9675911377554447,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 90.44
+        }
+      },
+      {
+        "week": "2016-02-01",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.5,
+          "max_trafo_percent": 103.49207117333256,
+          "max_line_percent": 79.25119536852098,
+          "min_voltage_pu": 0.961622166932199,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 119.17333333333332
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.98885921288823,
+            "max_line_percent": 79.2511953684702,
+            "min_voltage_pu": 0.9616221669322225,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 113.38541666666667
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 103.4920711399417,
+            "max_line_percent": 79.25119536855723,
+            "min_voltage_pu": 0.9616221669322133,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 119.17333333333333
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 64.11213705865792,
+          "max_line_percent": 78.65122810452984,
+          "min_voltage_pu": 0.971927882044133,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 119.17333333333333
+        }
+      },
+      {
+        "week": "2016-03-07",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 117.66021113487908,
+          "max_line_percent": 82.07120340143685,
+          "min_voltage_pu": 0.9599070299818606,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 146.77333333333337
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.90153791658388,
+            "max_line_percent": 79.79325108114902,
+            "min_voltage_pu": 0.9636521153268609,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 124.91062500000014
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 117.66021113792193,
+            "max_line_percent": 82.0712034045097,
+            "min_voltage_pu": 0.9599070299782626,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 146.77333333333337
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 72.92298980687467,
+          "max_line_percent": 81.27460213657152,
+          "min_voltage_pu": 0.9696462785648903,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 146.77333333333337
+        }
+      },
+      {
+        "week": "2016-11-28",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 105.60589104817926,
+          "max_line_percent": 74.86534824907999,
+          "min_voltage_pu": 0.9640199309244152,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 99.0
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.9320886553009,
+            "max_line_percent": 74.86534824906565,
+            "min_voltage_pu": 0.9640199309245038,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 99.0
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 105.6058908668029,
+            "max_line_percent": 74.86534824901969,
+            "min_voltage_pu": 0.9640199309246236,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 99.0
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 65.35610199516464,
+          "max_line_percent": 74.21558010972367,
+          "min_voltage_pu": 0.9718656205573514,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 99.0
+        }
+      },
+      {
+        "week": "2016-12-12",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.5,
+          "max_trafo_percent": 108.7815268873515,
+          "max_line_percent": 82.30510021144659,
+          "min_voltage_pu": 0.9452859025916546,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.25,
+          "max_ev_kw": 113.9466666666666
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.99963943250556,
+            "max_line_percent": 82.30510021154907,
+            "min_voltage_pu": 0.9492247179116253,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.25,
+            "max_ev_kw": 113.9466666666666
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.5,
+            "max_trafo_percent": 104.47641360104936,
+            "max_line_percent": 82.30510021150647,
+            "min_voltage_pu": 0.9452859030371663,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.25,
+            "max_ev_kw": 113.9466666666666
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 67.42503777270105,
+          "max_line_percent": 81.56757691448298,
+          "min_voltage_pu": 0.9591378807608646,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 113.9466666666666
+        }
+      },
+      {
+        "week": "2016-12-19",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 101.99254412975046,
+          "max_line_percent": 74.2141134148683,
+          "min_voltage_pu": 0.9561834504189102,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 93.51999999999995
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.98616604911462,
+            "max_line_percent": 74.21411341476367,
+            "min_voltage_pu": 0.9561834504188712,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 93.51999999999995
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 101.99255543567381,
+            "max_line_percent": 74.21411341479136,
+            "min_voltage_pu": 0.9561834504188668,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 93.51999999999995
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.14358951937672,
+          "max_line_percent": 73.60362237895924,
+          "min_voltage_pu": 0.9675050329306092,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 93.51999999999995
+        }
+      }
+    ],
+    "max_grid_balance_error_kw": 7.524363077049401e-13
+  },
+  {
+    "seed": 1042,
+    "threshold": 0.85,
+    "demand_sha256": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
+    "weeks": [
+      {
+        "week": "2016-01-25",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.5,
+          "max_trafo_percent": 111.25000082626808,
+          "max_line_percent": 85.97731415718144,
+          "min_voltage_pu": 0.9548812809554448,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 107.92
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.7410937499999974,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.99619539736759,
+            "max_line_percent": 79.50734249116552,
+            "min_voltage_pu": 0.9592001584157436,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 107.91999999999999
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.7410937499999974,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.5,
+            "max_trafo_percent": 111.24999432626322,
+            "max_line_percent": 85.97730826815386,
+            "min_voltage_pu": 0.9548812818369681,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 107.91999999999999
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 68.75306667277538,
+          "max_line_percent": 84.89429341730256,
+          "min_voltage_pu": 0.9681509014538199,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 107.91999999999999
+        }
+      },
+      {
+        "week": "2016-02-08",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 105.52799089332424,
+          "max_line_percent": 72.69800190194164,
+          "min_voltage_pu": 0.9662289365506208,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 143.0
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.25101562500000085,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.81797275422034,
+            "max_line_percent": 72.69800190186947,
+            "min_voltage_pu": 0.9662289365506357,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 133.48729166666692
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.23906250000000284,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 105.5279907283364,
+            "max_line_percent": 72.69800190199335,
+            "min_voltage_pu": 0.9662289365505758,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 143.0
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 65.4305010563371,
+          "max_line_percent": 71.86855167075893,
+          "min_voltage_pu": 0.9777319927325486,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 143.0
+        }
+      },
+      {
+        "week": "2016-03-07",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 102.6354241773298,
+          "max_line_percent": 76.33352805268802,
+          "min_voltage_pu": 0.9587312516276648,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 117.94666666666645
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.98426360070364,
+            "max_line_percent": 76.33352805284461,
+            "min_voltage_pu": 0.9607763555221488,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 117.94666666666643
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 102.63542415342732,
+            "max_line_percent": 76.33352805269537,
+            "min_voltage_pu": 0.9587312516597585,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 117.94666666666643
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.536367815910374,
+          "max_line_percent": 75.76853149444734,
+          "min_voltage_pu": 0.9697906304831225,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 117.94666666666643
+        }
+      },
+      {
+        "week": "2016-11-28",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 101.38363859706683,
+          "max_line_percent": 81.53186377215748,
+          "min_voltage_pu": 0.9642954622326836,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 89.99999999999991
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.86187030679503,
+            "max_line_percent": 81.53186377228823,
+            "min_voltage_pu": 0.9642954622326385,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 89.99999999999991
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 101.38363859625967,
+            "max_line_percent": 81.53186377221773,
+            "min_voltage_pu": 0.9642954622325821,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 89.99999999999991
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 62.771392188457455,
+          "max_line_percent": 80.73418164065141,
+          "min_voltage_pu": 0.9741631001626064,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 89.99999999999991
+        }
+      },
+      {
+        "week": "2016-12-05",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.75,
+          "max_trafo_percent": 107.4008174482253,
+          "max_line_percent": 82.25958286049156,
+          "min_voltage_pu": 0.9520996288427356,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 130.4533333333334
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.9911978416116,
+            "max_line_percent": 82.25958286049982,
+            "min_voltage_pu": 0.9571164677729693,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 129.97520833333346
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.5,
+            "max_trafo_percent": 107.40081528546416,
+            "max_line_percent": 82.25958286049182,
+            "min_voltage_pu": 0.9520996318123025,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 129.2845833333334
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 66.2612704316199,
+          "max_line_percent": 81.37803872494766,
+          "min_voltage_pu": 0.9664234855875643,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 130.4533333333334
+        }
+      },
+      {
+        "week": "2016-12-12",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 101.70179587975738,
+          "max_line_percent": 77.03240241411726,
+          "min_voltage_pu": 0.9608430552429112,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 88.0
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.99748935919838,
+            "max_line_percent": 77.03240241397481,
+            "min_voltage_pu": 0.9608430552429237,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 88.0
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 101.70179587719707,
+            "max_line_percent": 77.03240241408768,
+            "min_voltage_pu": 0.9608430552428994,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 88.0
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.088166239070546,
+          "max_line_percent": 76.42011698612569,
+          "min_voltage_pu": 0.9706844116788085,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 88.0
+        }
+      },
+      {
+        "week": "2016-12-19",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.5,
+          "max_trafo_percent": 113.07323376231396,
+          "max_line_percent": 73.0519854241183,
+          "min_voltage_pu": 0.9526974267027,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 96.46666666666658
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.98417316523796,
+            "max_line_percent": 70.458124092226,
+            "min_voltage_pu": 0.9576516934426744,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 96.46666666666658
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 113.07323376243026,
+            "max_line_percent": 73.05198542413119,
+            "min_voltage_pu": 0.9526974267026654,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 96.46666666666658
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 69.91976388372613,
+          "max_line_percent": 72.16985127994465,
+          "min_voltage_pu": 0.9647748851634073,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 96.46666666666658
+        }
+      }
+    ],
+    "max_grid_balance_error_kw": 6.722053469410127e-13
+  },
+  {
+    "seed": 2042,
+    "threshold": 1.0,
+    "demand_sha256": "54b696b531ee36cc91d8af3b9bbef8e8700feb40778ec96e32c8d0ef55f800e3",
+    "weeks": [
+      {
+        "week": "2016-01-04",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 105.64951709598614,
+          "max_line_percent": 90.58311821537892,
+          "min_voltage_pu": 0.9521746378084416,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 131.7733333333334
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.89257688138112,
+            "max_line_percent": 90.58311821537893,
+            "min_voltage_pu": 0.9521746378084417,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 128.47687500000006
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.5,
+            "max_trafo_percent": 105.64951655281772,
+            "max_line_percent": 90.58311821528441,
+            "min_voltage_pu": 0.9521746378085634,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 131.7733333333334
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 65.49039379320313,
+          "max_line_percent": 89.82318211103676,
+          "min_voltage_pu": 0.9605690893315687,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 131.7733333333334
+        }
+      },
+      {
+        "week": "2016-01-25",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.75,
+          "max_trafo_percent": 116.35545190865268,
+          "max_line_percent": 86.72340655745774,
+          "min_voltage_pu": 0.9408349537176494,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.5,
+          "max_ev_kw": 99.0
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.7955156250000783,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.97390677653834,
+            "max_line_percent": 82.59902280856596,
+            "min_voltage_pu": 0.9461872736776118,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.25,
+            "max_ev_kw": 100.26166666666661
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.5684062500000806,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.75,
+            "max_trafo_percent": 115.98928065548,
+            "max_line_percent": 86.7234052381273,
+            "min_voltage_pu": 0.940834955586213,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.5,
+            "max_ev_kw": 111.69479968070988
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 71.9998553534841,
+          "max_line_percent": 85.56443135325434,
+          "min_voltage_pu": 0.9541475962118668,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 99.0
+        }
+      },
+      {
+        "week": "2016-12-05",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.75,
+          "max_trafo_percent": 102.59230740601322,
+          "max_line_percent": 88.30960052586316,
+          "min_voltage_pu": 0.9565167695669088,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 103.82666666666675
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.4900781250000037,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.98614595568604,
+            "max_line_percent": 88.30960052570231,
+            "min_voltage_pu": 0.9575166524395776,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 103.82666666666677
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.5,
+            "max_trafo_percent": 102.59230739486873,
+            "max_line_percent": 88.30960052596184,
+            "min_voltage_pu": 0.9565167695730865,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 103.82666666666677
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.334310470029266,
+          "max_line_percent": 87.57524234667203,
+          "min_voltage_pu": 0.9693281872141315,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 103.82666666666677
+        }
+      },
+      {
+        "week": "2016-12-12",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 102.00613296534335,
+          "max_line_percent": 88.97193923968541,
+          "min_voltage_pu": 0.9592537048549948,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 112.55999999999972
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.9251431337445,
+            "max_line_percent": 88.97193923973812,
+            "min_voltage_pu": 0.9592537048551271,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 112.55999999999972
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 102.00613295925997,
+            "max_line_percent": 88.97193923972814,
+            "min_voltage_pu": 0.959253704854852,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 112.55999999999972
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.166945476853044,
+          "max_line_percent": 88.14410726159217,
+          "min_voltage_pu": 0.966401649411029,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 112.55999999999972
+        }
+      }
+    ],
+    "max_grid_balance_error_kw": 7.216449660063518e-13
+  },
+  {
+    "seed": 2042,
+    "threshold": 0.85,
+    "demand_sha256": "54b696b531ee36cc91d8af3b9bbef8e8700feb40778ec96e32c8d0ef55f800e3",
+    "weeks": [
+      {
+        "week": "2016-01-25",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 1.25,
+          "max_trafo_percent": 117.30378912887387,
+          "max_line_percent": 83.61447718104375,
+          "min_voltage_pu": 0.9487823883378342,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.25,
+          "max_ev_kw": 99.0
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 3.396000000000008,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.9902089605569,
+            "max_line_percent": 83.6144771810183,
+            "min_voltage_pu": 0.94878238833787,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.25,
+            "max_ev_kw": 99.0
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 3.396000000000008,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 1.0,
+            "max_trafo_percent": 113.38560879701669,
+            "max_line_percent": 83.6144771810387,
+            "min_voltage_pu": 0.9487823883378245,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.25,
+            "max_ev_kw": 99.0
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 72.5876756710227,
+          "max_line_percent": 82.59002813754327,
+          "min_voltage_pu": 0.9610642373802548,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 99.0
+        }
+      },
+      {
+        "week": "2016-11-21",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 101.95763927845198,
+          "max_line_percent": 84.266484586063,
+          "min_voltage_pu": 0.9547359204522078,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 87.54666666666672
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.8218698483433,
+            "max_line_percent": 82.66553474824897,
+            "min_voltage_pu": 0.9564568256586327,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 82.47500000000001
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 101.95763926681323,
+            "max_line_percent": 84.2664845736539,
+            "min_voltage_pu": 0.9547359204684956,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 87.54666666666672
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 63.12127693731142,
+          "max_line_percent": 83.34296745819854,
+          "min_voltage_pu": 0.9657436943336399,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 87.54666666666672
+        }
+      },
+      {
+        "week": "2016-12-19",
+        "uncontrolled": {
+          "steps": 672,
+          "violation_hours": 0.25,
+          "max_trafo_percent": 101.25595142618056,
+          "max_line_percent": 75.79700107957702,
+          "min_voltage_pu": 0.9633288360615352,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 103.4533572896316
+        },
+        "control": [
+          {
+            "delay_minutes": 0,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.0,
+            "max_trafo_percent": 99.88300649173281,
+            "max_line_percent": 75.79700107951392,
+            "min_voltage_pu": 0.9633288360614908,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 103.45335728963161
+          },
+          {
+            "delay_minutes": 15,
+            "max_additional_departure_kwh": 0.0,
+            "extra_unserved_drive_kwh": 0.0,
+            "steps": 672,
+            "violation_hours": 0.25,
+            "max_trafo_percent": 101.25595142595587,
+            "max_line_percent": 75.79700107957834,
+            "min_voltage_pu": 0.9633288360615775,
+            "max_voltage_pu": 1.025,
+            "tight_voltage_hours": 0.0,
+            "max_ev_kw": 103.45335728963161
+          }
+        ],
+        "single400": {
+          "steps": 672,
+          "violation_hours": 0.0,
+          "max_trafo_percent": 62.87130800613318,
+          "max_line_percent": 75.25652460391944,
+          "min_voltage_pu": 0.9730889440452272,
+          "max_voltage_pu": 1.025,
+          "tight_voltage_hours": 0.0,
+          "max_ev_kw": 103.45335728963161
+        }
+      }
+    ],
+    "max_grid_balance_error_kw": 6.947567521287112e-13
+  }
+]

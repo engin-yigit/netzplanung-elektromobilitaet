@@ -1,0 +1,20 @@
+{
+  "method": "Separate Linux-Umgebung mit Python 3.11 und leeren Rechencaches. Lokal bereitgestellte fixierte Quellarchive vor Nutzung mit SHA-256 geprüft. Grundstudie erneut berechnet und mit früherer Lieferung verglichen. Feldvergleich anhand veröffentlichter Mittelwerte.",
+  "unit_tests": 52,
+  "matched_decisions": 63,
+  "calculated_cases": 61,
+  "rejected_inputs": 2,
+  "max_difference_vs_prior_baseline_trafo_percentage_points": 3.296455133749987e-06,
+  "max_difference_vs_prior_baseline_min_voltage_pu": 9.053796601321551e-10,
+  "max_difference_vs_prior_drive_kwh_per_vehicle_step": {
+    "low": 2.0599365235796085e-07,
+    "reference": 0.0,
+    "high": 4.781087241667592e-07,
+    "work": 0.0
+  },
+  "note": "Archive für geringen und hohen Fahrbedarf verwenden bei Erzeugung und Wiederholung die Genauigkeit des CSV-Exports. Abweichungen unter einem Millionstel kWh je Fahrzeug und Zeitschritt.",
+  "input_zip_sha256": {
+    "probability.zip": "eabb6f60698c6daac3d9c6f2104fb9dbc3410ccdbf6ee746b4e2076b4c557ed9",
+    "source.zip": "f750362faad051fa160c1201da2262262d62b2c3be37c3089f23b79bfc826210"
+  }
+}
