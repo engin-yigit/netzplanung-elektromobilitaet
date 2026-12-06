@@ -12,9 +12,9 @@
 
 | Kennzahl | Wert | Bedeutung |
 | --- | --- | --- |
-| Trafoauslastung | **117,7 %** | Spitze des ungesteuerten 250-kVA-Trafos |
-| Zusätzliches Abfahrtsdefizit | **3,40 kWh** | Maximum bei idealer Regelung |
-| Mindestspannung | **0,9541 pu** | Mit einem 400-kVA-Trafo bei ungesteuertem Laden |
+| Trafoauslastung | **117,7 %** | Spitze, 250 kVA ungesteuert |
+| Zusätzliches Abfahrtsdefizit | **3,40 kWh** | Maximum, ideale Regelung |
+| Mindestspannung | **0,9541 pu** | 400 kVA, ungesteuert |
 
 ![Die ideale Regelung hält den Nennstrom in allen vier Varianten ein. Bei 15 Minuten Stellverzug überschreiten alle vier Varianten den Nennstrom.](results/figures/interventions_comparison.png)
 
