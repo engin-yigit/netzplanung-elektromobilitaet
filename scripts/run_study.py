@@ -64,6 +64,9 @@ def specs():
     return rows
 
 class Grid:
+    # A lower controller target does not change the equipment rating.
+    trafo_target_percent = C["thermal_limit_percent"]
+
     def __init__(self,spec,reinforcement=None,network_code=None):
         self.net=sb.get_simbench_net(network_code or C['network_code']);net=self.net
         if reinforcement:
@@ -109,7 +112,8 @@ class Grid:
         net=self.net
         thermal=C['control_release_thermal_percent'] if release else C['thermal_limit_percent']
         lower=C['control_release_voltage_pu'] if release else C['voltage_min_pu']
-        if net.res_trafo.loading_percent.max()>thermal:return np.ones(len(self.ids),dtype=bool)
+        trafo_limit = self.trafo_target_percent - (C["thermal_limit_percent"] - thermal)
+        if net.res_trafo.loading_percent.max()>trafo_limit:return np.ones(len(self.ids),dtype=bool)
         branches=set(self.linebranch[net.res_line.loading_percent.to_numpy()>thermal])
         for bus in net.res_bus.index[net.res_bus.vm_pu.lt(lower)]:
             if bus in self.branch:branches.add(self.branch[bus])
@@ -127,16 +131,19 @@ def summarize(frame):
 def choose_control(grid,e,active,drive,home,external,target,threshold,hold,proposal,raw):
     """Use current states only and allow at least 4.2 kW."""
     if not hold.any():return proposal,raw,HOME_KW
+    target_percent = getattr(grid, "trafo_target_percent", C["thermal_limit_percent"])
+    def exceeds_target(row):
+        return bad(row) or row["trafo"] > target_percent + TOLERANCES["current_rating_percentage_points"]
     floor=step(e,active,drive,home,external,CAPACITY_KWH,target,threshold,np.where(hold,FLOOR_KW,HOME_KW))
     if not np.any(floor[2]<proposal[2]-1e-8):return proposal,raw,HOME_KW
     floor_result=grid.solve(floor[2])
-    if bad(floor_result):return floor,floor_result,FLOOR_KW
+    if exceeds_target(floor_result):return floor,floor_result,FLOOR_KW
     lo,hi=FLOOR_KW,HOME_KW;best=floor
     while hi-lo>BASE['control_resolution_kw']:
         cap=(lo+hi)/2
         trial=step(e,active,drive,home,external,CAPACITY_KWH,target,threshold,np.where(hold,cap,HOME_KW))
         metrics=grid.solve(trial[2])
-        if bad(metrics):hi=cap
+        if exceeds_target(metrics):hi=cap
         else:lo=cap;best=trial
     return best,grid.solve(best[2]),lo
 

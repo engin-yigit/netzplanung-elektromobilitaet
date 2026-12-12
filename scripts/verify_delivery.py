@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from protocol import protocol_digest
+from emob_netz.thermal import winding_parameters
 from report_values import (
     IDEAL_CONTROL_TOLERANCE_PP,
     RATED_CURRENT_SEARCH_TOLERANCE_PP,
@@ -105,12 +106,12 @@ def check_pdf_links(path):
 
 
 def verify_thermal(report):
-    # Compare against rounded reference values. The calculation uses the supplied load series.
+    # Independent reference peaks (8 min, 4 min, local time) for the supplied loads.
     expected = {
-        (1042, 1.0): (65.81, "2016-01-22T17:00:00+01:00"),
-        (1042, 0.85): (67.42, "2016-12-24T13:45:00+01:00"),
-        (2042, 1.0): (72.15, "2016-01-27T18:15:00+01:00"),
-        (2042, 0.85): (73.13, "2016-01-27T18:15:00+01:00"),
+        (1042, 1.0): (65.45, 65.81, "2016-01-22T17:00:00+01:00"),
+        (1042, 0.85): (66.57, 67.42, "2016-12-24T13:45:00+01:00"),
+        (2042, 1.0): (71.92, 72.15, "2016-01-27T18:15:00+01:00"),
+        (2042, 0.85): (72.76, 73.13, "2016-01-27T18:15:00+01:00"),
     }
     cases = report["cases"]
     require(
@@ -121,7 +122,11 @@ def verify_thermal(report):
     require(
         abs(report["loss_ratio"] - 3.75) < 1e-10
         and report["ambient_c"] == 35
-        and report["warmup_hours_per_section"] == 24,
+        and report["warmup_hours_per_section"] == 24
+        and report["winding_model"] == winding_parameters()
+        and report["winding_model"]["time_constant_minutes"] == 4
+        and report["winding_model"]["effective_minutes"] == 8
+        and report["winding_model"]["sensitivity_effective_minutes"] == 4,
         "Thermal assumptions changed",
     )
     for case in cases:
@@ -134,15 +139,16 @@ def verify_thermal(report):
             == 340 * 96,
             "Incorrect state carry-over or warm-up coverage",
         )
-        p = case["hotspot_peak"]
-        rise, time = expected[case["seed"], case["threshold"]]
-        require(
-            abs(p["rise_k"] - rise) < 0.005
-            and p["time"] == time
-            and abs(p["rise_k"] - p["top_oil_rise_k"] - p["winding_over_oil_k"]) < 1e-8
-            and abs(p["temperature_c"] - report["ambient_c"] - p["rise_k"]) < 1e-8,
-            f"Thermal peak differs for seed {case['seed']} and threshold {case['threshold']}",
-        )
+        main, sensitivity, time = expected[case["seed"], case["threshold"]]
+        for key, rise in (("hotspot_peak", main), ("sensitivity_hotspot_peak", sensitivity)):
+            p = case[key]
+            require(
+                abs(p["rise_k"] - rise) < 0.005
+                and p["time"] == time
+                and abs(p["rise_k"] - p["top_oil_rise_k"] - p["winding_over_oil_k"]) < 1e-8
+                and abs(p["temperature_c"] - report["ambient_c"] - p["rise_k"]) < 1e-8,
+                f"{key} differs for seed {case['seed']} and threshold {case['threshold']}",
+            )
     hottest = max(cases, key=lambda c: c["hotspot_peak"]["rise_k"])["hotspot_peak"]
     ref = next(c for c in cases if (c["seed"], c["threshold"]) == (1042, 1.0))
     electrical = max(cases, key=lambda c: c["at_max_load_interval_end"]["loading_percent"])
@@ -151,20 +157,108 @@ def verify_thermal(report):
         electrical is ref
         and at_load["time"] == "2016-03-09T17:30:00+01:00"
         and round(at_load["loading_percent"], 1) == 117.7
-        and round(at_load["temperature_c"], 2) == 97.23,
+        and round(at_load["temperature_c"], 2) == 94.83
+        and round(electrical["sensitivity_at_max_load_interval_end"]["temperature_c"], 2) == 97.23,
         "Reference load peak or interval-end temperature differs",
     )
     ref_hot = ref["hotspot_peak"]
     require(
         [round(hottest[k] - ref_hot[k], 2) for k in ("rise_k", "winding_over_oil_k", "top_oil_rise_k")]
-        == [7.33, 5.50, 1.82], "Temperature-difference decomposition differs",
+        == [7.31, 5.49, 1.82], "Temperature-difference decomposition differs",
     )
     require(
-        round(hottest["rise_k"], 1) == 73.1
-        and round(hottest["temperature_c"], 1) == 108.1
+        round(hottest["rise_k"], 1) == 72.8
+        and round(hottest["temperature_c"], 1) == 107.8
         and round(max(c["top_oil_peak"]["temperature_c"] for c in cases), 1) == 80.0,
         "Temperature maxima differ from the reference",
     )
+
+
+def verify_mv_voltage(report, interventions):
+    require(
+        report["network"] == "1-LV-rural2--0-sw" and report["transformer_kva"] == 400
+        and report["base_pq_scale"] == 2.5 and report["reference_mv_pu"] == 1.025
+        and report["sensitivity_mv_pu"] == 1.0,
+        "Unexpected MV voltage comparison setup",
+    )
+    results = []
+    for pair, original in zip(report["cases"], interventions, strict=True):
+        require(
+            all(pair[key] == original[key] for key in ("seed", "threshold", "demand_sha256"))
+            and pair["converged_load_flows"] == 2 * 672 * len(original["weeks"])
+            and pair["max_grid_balance_error_kw"] <= 1e-4,
+            "MV comparison fleet, coverage or power balance differs",
+        )
+        for week, saved in zip(pair["weeks"], original["weeks"], strict=True):
+            ref, lower = week["reference"], week["sensitivity"]
+            results.append(lower)
+            require(
+                week["week"] == saved["week"]
+                and all(abs(ref[k] - v) <= 1e-7 for k, v in saved["single400"].items())
+                and lower["steps"] == ref["steps"] == 672
+                and lower["max_ev_kw"] == ref["max_ev_kw"]
+                and 0.90 <= lower["min_voltage_pu"] < ref["min_voltage_pu"]
+                and (lower["min_voltage_pu"] < 0.95) == (lower["below_095_hours"] > 0)
+                and lower["max_voltage_pu"] <= 1.05
+                and ref["below_095_hours"] == 0
+                and 0 <= lower["below_095_hours"] == lower["tight_voltage_hours"] <= 168
+                and lower["violation_hours"] == 0,
+                "MV comparison weeks, reference metrics or charging load differ",
+            )
+    require(
+        len(results) == 21
+        and sum(r["below_095_hours"] > 0 for r in results) == 20
+        and sum(r["below_095_hours"] for r in results) == 26.75
+        and round(min(r["min_voltage_pu"] for r in results), 4) == 0.9271
+        and round(max(r["max_trafo_percent"] for r in results), 2) == 74.85
+        and round(max(r["max_line_percent"] for r in results), 2) == 92.30,
+        "400 kVA results at 1.00 pu differ from the documented comparison",
+    )
+
+
+def verify_delay_target(report, interventions):
+    require(
+        report["network"] == "1-LV-rural2--0-sw" and report["transformer_kva"] == 250
+        and report["mv_pu"] == 1.025 and report["base_pq_scale"] == 2.5
+        and report["rating_percent"] == report["reference_target_percent"] == 100
+        and report["sensitivity_target_percent"] == 95 and report["release_gap_pp"] == 2
+        and report["delay_minutes"] == 15,
+        "Unexpected delayed-control settings",
+    )
+    weeks = []
+    for pair, original in zip(report["cases"], interventions, strict=True):
+        require(
+            all(pair[k] == original[k] for k in ("seed", "threshold", "demand_sha256"))
+            and pair["max_grid_balance_error_kw"] <= 1e-4
+            and pair["converged_load_flows"] >= 4 * 672 * len(original["weeks"]),
+            "Delayed-control input, flow count or power balance differs",
+        )
+        for w, saved in zip(pair["weeks"], original["weeks"], strict=True):
+            ref = next(r for r in saved["control"] if r["delay_minutes"] == 15)
+            require(w["week"] == saved["week"]
+                    and all(abs(w["reference"][k] - v) <= 1e-7 for k, v in ref.items()),
+                    "Delayed reference differs from interventions.json")
+            weeks.append(w)
+    for key, deficit, affected in (("reference", 3.396, 3), ("sensitivity", 3.466, 4)):
+        rows = [w[key] for w in weeks]
+        require(
+            len(rows) == 21 and all(
+                r["steps"] == 672 and r["delay_minutes"] == 15
+                and r["max_trafo_percent"] > 100.000001
+                and 0 < r["trafo_overload_hours"] == r["violation_hours"]
+                and r["extra_unserved_drive_kwh"] == 0 for r in rows
+            )
+            and sum(r["trafo_overload_hours"] for r in rows) == 8.25
+            and round(max(r["max_trafo_percent"] for r in rows), 2) == 117.66
+            and round(max(r["max_additional_departure_kwh"] for r in rows), 3) == deficit
+            and sum(any(w[key]["max_additional_departure_kwh"] > 0.50000001
+                        for w in case["weeks"]) for case in report["cases"]) == affected,
+            "Delayed-control results differ from the documented comparison",
+        )
+    differences = [w["sensitivity"]["trafo_overload_hours"] - w["reference"]["trafo_overload_hours"]
+                   for w in weeks]
+    require(sorted(differences) == [-0.25] + [0.0] * 19 + [0.25],
+            "Unexpected change in weekly overload duration")
 
 
 def verify():
@@ -176,7 +270,31 @@ def verify():
     require(base["main_protocol_sha256"] == protocol_digest(ROOT / "config/study.json")
             and base["extensions_sha256"] == protocol_digest(ROOT / "config/study_extensions.json"),
             "Study protocol does not match the saved results")
+    expected_omissions = [
+        {"grid_start": start, "reason": "Unvollständiger Block oder Woche mit Zeitumstellung"}
+        for start in ("2016-03-21", "2016-10-24", "2016-12-26")
+    ]
+    base_scans = base["year_screen"]["cases"]
+    require(len(base_scans) == 4 and all(
+        run["omitted_weeks"] == expected_omissions for run in base_scans + annual
+    ), "Unexpected omitted weeks or German explanations in the annual scans")
     rows = field["network_cases"]
+    require(field["winding_model"] == thermal["winding_model"],
+            "Weekly and annual winding parameters differ")
+    # The hottest weekly case changes with k22, unlike the annual maximum.
+    for metric, threshold, rise in (
+        ("peak_hotspot_rise_k_after_day1", 0.85, 61.09),
+        ("sensitivity_peak_hotspot_rise_k_after_day1", 1.0, 62.23),
+    ):
+        require(rows and all(0 < r[metric] < float("inf") for r in rows),
+                f"Invalid weekly temperature rise for {metric}")
+        peak = max(rows, key=lambda row: row[metric])
+        require(
+            (peak["network"], peak["base"], peak["week"], peak["seed"], peak["threshold"])
+            == ("1-LV-rural2--0-sw", 2.5, "2016-03-07", 1042, threshold)
+            and abs(peak[metric] - rise) < 0.005,
+            f"Weekly thermal peak differs for {metric}",
+        )
     cases = {(1042, 1.0), (1042, 0.85), (2042, 1.0), (2042, 0.85)}
     groups = itertools.product(
         ("1-LV-rural2--0-sw", "1-LV-rural3--0-sw"),
@@ -209,7 +327,6 @@ def verify():
                 "Peak load in the thermal window differs from the 343-day AC run")
         require(
             run["steps"] == 343 * 96
-            and len(run["omitted_weeks"]) == 3
             and run["max_balance_error_kw"] <= 1e-4,
             "Annual runs failed coverage or power balance checks",
         )
@@ -311,6 +428,8 @@ def verify():
         and replacement["line_week"] == "04.01.2016 / 02.01.2017",
         "Transformer comparison or profile weeks differ from the report",
     )
+    verify_mv_voltage(read("mv_voltage_sensitivity.json"), checks)
+    verify_delay_target(read("delay_target_sensitivity.json"), checks)
     crossing = read("peak_headroom.json")
     require(
         abs(crossing["with_ev"]["trafo"] - 100.0) < RATED_CURRENT_SEARCH_TOLERANCE_PP

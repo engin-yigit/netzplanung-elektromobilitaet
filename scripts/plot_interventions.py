@@ -4,13 +4,51 @@ import json
 from pathlib import Path
 import sys
 
-from matplotlib.ticker import MultipleLocator
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from emob_netz.plotstyle import (ADDITIONAL, CONTROL, CRITICAL, REINFORCEMENT,
-                               TEXT, make_figure, rating_line, style_axes)
-from emob_netz.presentation import fleet_variant
+                               TEXT, make_figure, rating_line, style_axes, variant_legend)
+from emob_netz.presentation import fleet_variant, fleet_name
+from report_values import sensitivity_values
+
+
+def plot_sensitivities():
+    variants, base, changed = sensitivity_values()
+    labels = [f"{fleet_name(seed)[-1]} · {threshold * 100:.0f} %" for seed, threshold in variants]
+    figure = make_figure()
+    figure.subplots_adjust(left=0.124, right=0.968, bottom=0.27, top=0.78, wspace=0.24)
+    panels = [
+        ("voltage", "400 kVA · Mindestspannung [pu]", "1,025 pu", "1,00 pu",
+         (0.922, 0.974), 0.95, 0.01),
+        ("deficit", "250 kVA · 15 min Stellverzug", "Ziel 100 %", "Ziel 95 %",
+         (-0.12, 3.85), 0.5, 1),
+    ]
+    for ax, (field, title, first, second, limits, threshold, step) in zip(
+        figure.subplots(1, 2), panels, strict=True
+    ):
+        style_axes(ax, "x")
+        ax.set_xlim(*limits)
+        ax.set_ylim(len(labels) - 0.5, -0.5)
+        ax.set_yticks(range(len(labels)), labels if field == "voltage" else [])
+        ax.spines["left"].set_visible(False)
+        ax.xaxis.set_major_locator(MultipleLocator(step))
+        if field == "voltage":
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.2f}".replace(".", ",")))
+        else:
+            ax.set_xlabel("Zusätzliches Abfahrtsdefizit [kWh]", color=TEXT, fontsize=10)
+        ax.axvline(threshold, color=TEXT, ls="--", lw=1, zorder=1)
+        ax.set_title(title, fontsize=11, fontweight="bold", color=TEXT, pad=26)
+        y = range(len(labels))
+        ax.hlines(y, base[field], changed[field], color="#9bafb9", linewidth=2)
+        ax.scatter(base[field], y, s=56, c=CONTROL, label=first, zorder=3)
+        ax.scatter(changed[field], y, s=38, marker="D", c=CRITICAL, label=second, zorder=4)
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), frameon=False, ncol=2,
+                  fontsize=10, handlelength=1, handletextpad=0.35, columnspacing=1.1)
+    figure.text(0.5, 0.055, "Flotte · Ladeschwelle     |     Gestrichelt: 0,95 pu bzw. 0,5 kWh",
+                ha="center", color=TEXT, fontsize=10)
+    figure.savefig(ROOT / "results/figures/sensitivity_comparison.png")
 
 
 def main():
@@ -26,12 +64,12 @@ def main():
     offsets = (-0.28, -0.09, 0.09, 0.28)
 
     figure = make_figure()
-    figure.subplots_adjust(left=0.28, right=0.98, bottom=0.32, top=0.88)
+    figure.subplots_adjust(left=0.30, right=0.97, bottom=0.31, top=0.86)
     axes = figure.add_subplot()
     style_axes(axes, "x")
     rating_line(axes)
     axes.text(100, 1.04, "Nennstrom", transform=axes.get_xaxis_transform(),
-              ha="center", color=TEXT, fontsize=10)
+              ha="center", color=TEXT, fontsize=11)
 
     for run, marker, offset in zip(variants, markers, offsets, strict=True):
         weeks = run["weeks"]
@@ -50,11 +88,10 @@ def main():
     axes.set_ylim(len(options) - 0.5, -0.5)
     axes.set_xlim(66, 124)
     axes.xaxis.set_major_locator(MultipleLocator(10))
-    axes.set_xlabel("Maximale Trafoauslastung je Variante [%]", color=TEXT, labelpad=6)
-    handles, labels = axes.get_legend_handles_labels()
-    axes.legend(handles[1:], labels[1:], loc="upper center",
-                bbox_to_anchor=(0.5, -0.26), ncol=2, frameon=False, fontsize=8)
+    axes.set_xlabel("Maximale Trafoauslastung je Variante [%]", color=TEXT, fontsize=11, labelpad=5)
+    variant_legend(figure, axes)
     figure.savefig(ROOT / "results/figures/interventions_comparison.png")
+    plot_sensitivities()
 
 
 if __name__ == "__main__":

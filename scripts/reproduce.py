@@ -25,6 +25,8 @@ STAGES = (
     "scan_mobility_year",
     "screen_thermal_year",
     "assess_interventions",
+    "check_mv_voltage",
+    "check_delay_target",
     "plot_interventions",
     "plot_network_loading",
     "plot_study",
@@ -49,6 +51,8 @@ def main():
             "field_study",
             "scan_mobility_year",
             "assess_interventions",
+            "check_mv_voltage",
+            "check_delay_target",
         ):
             command += ["--workers", str(args.workers)]
         if stage == "replay_peak":

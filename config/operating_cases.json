@@ -76,6 +76,8 @@
     "warmup_hours": 24,
     "oil_time_constant_minutes": 180.0,
     "winding_time_constant_minutes": 4.0,
+    "winding_k22": 2.0,
+    "sensitivity_k22": 1.0,
     "rated_oil_rise_k": 55,
     "rated_winding_rise_k": 23,
     "oil_exponent": 0.8,

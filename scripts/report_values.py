@@ -1,6 +1,8 @@
 """Summarize metrics from the saved weekly and thermal results."""
 from datetime import date, timedelta
-from emob_netz.operating_cases import OPERATING_CASES
+import json
+from pathlib import Path
+from emob_netz.operating_cases import OPERATING_CASES, STUDY_CONFIG
 
 IDEAL_CONTROL_TOLERANCE_PP = OPERATING_CASES["tolerances"]["current_rating_percentage_points"]
 RATED_CURRENT_SEARCH_TOLERANCE_PP = OPERATING_CASES["tolerances"]["rated_current_search_percentage_points"]
@@ -53,6 +55,56 @@ def replacement_comparison(weeks):
         "voltage_weeks": ", ".join(profile_weeks(w) for w in dict.fromkeys([before["week"], after["week"]])),
         "line_week": profile_weeks(line["week"]),
     }
+
+
+def reserve_comparison(weeks):
+    """Distinguish dips below the reserve band from decision violations."""
+    lower, upper = STUDY_CONFIG["voltage_sensitivity"]
+    ideal = [next(c for c in w["control"] if c["delay_minutes"] == 0) for w in weeks]
+    dips = [c for c in ideal if c["min_voltage_pu"] < lower]
+    # tight_voltage_hours combines both edges. Check before attributing it to dips.
+    durations = {c["tight_voltage_hours"] for c in dips}
+    if max(c["max_voltage_pu"] for c in ideal) > upper or len(durations) != 1:
+        raise ValueError("Review the reserve-band description for the new voltage profile")
+    return {
+        "ideal_min_pu": min(c["min_voltage_pu"] for c in ideal),
+        "dip_count": len(dips),
+        "minutes_per_dip_week": round(60 * durations.pop()),
+        "margin_pu": min(w["single400"]["min_voltage_pu"] for w in weeks) - lower,
+        "extra_drive_kwh": max(c["extra_unserved_drive_kwh"] for c in ideal),
+    }
+
+
+def sensitivity_values():
+    """Reduce the two paired experiments without pooling unlike operating points."""
+    data = Path(__file__).resolve().parents[1] / "results/data"
+    def cases(name):
+        report = json.loads((data / f"{name}_sensitivity.json").read_text())
+        return {(r["seed"], r["threshold"]): r["weeks"] for r in report["cases"]}
+
+    mv, delay = cases("mv_voltage"), cases("delay_target")
+    keys = sorted(mv, key=lambda k: (k[0], -k[1]))
+    if len(keys) != 4 or mv.keys() != delay.keys() or any(
+        [w["week"] for w in mv[k]] != [w["week"] for w in delay[k]] for k in keys
+    ):
+        raise ValueError("Sensitivity comparisons use different fleets or weeks")
+    results = {}
+    for mode in ("reference", "sensitivity"):
+        voltage = [min(w[mode]["min_voltage_pu"] for w in mv[k]) for k in keys]
+        deficit = [max(w[mode]["max_additional_departure_kwh"] for w in delay[k]) for k in keys]
+        mv_rows = [w[mode] for k in keys for w in mv[k]]
+        delayed = [w[mode] for k in keys for w in delay[k]]
+        results[mode] = dict(
+            voltage=voltage, deficit=deficit,
+            dips=sum(r["below_095_hours"] > 0 for r in mv_rows),
+            dip_hours=sum(r["below_095_hours"] for r in mv_rows),
+            trafo=max(r["max_trafo_percent"] for r in mv_rows),
+            line=max(r["max_line_percent"] for r in mv_rows),
+            peak=max(r["max_trafo_percent"] for r in delayed),
+            hours=sum(r["trafo_overload_hours"] for r in delayed),
+            affected=sum(v > STUDY_CONFIG["service_max_additional_departure_deficit_kwh"] for v in deficit),
+        )
+    return keys, results["reference"], results["sensitivity"]
 
 
 def thermal_comparison(report):

@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from emob_netz.plotstyle import (CRITICAL, REFERENCE, TEXT, german_number,
-                               make_figure, rating_line, style_axes)
+                               make_figure, rating_line, style_axes, variant_legend)
 from emob_netz.presentation import fleet_variant
 
 
@@ -19,7 +19,7 @@ def main():
                        if case["fleet"] == "EV"}, key=lambda pair: (pair[0], -pair[1]))
     markers = dict(zip(variants, ("o", "s", "^", "D"), strict=True))
     figure = make_figure()
-    figure.subplots_adjust(left=0.17, right=0.99, bottom=0.32, top=0.88)
+    figure.subplots_adjust(left=0.21, right=0.97, bottom=0.31, top=0.86)
     axes = figure.add_subplot()
     style_axes(axes, "x")
     for row, (grid, base) in enumerate(groups):
@@ -29,19 +29,17 @@ def main():
                      label="Ohne EV" if row == 0 else None)
         peaks = {(case["seed"], case["threshold"]): case["max_trafo_percent"]
                  for case in subset if case["fleet"] == "EV"}
-        for key, offset in zip(variants, (-0.23, -0.08, 0.08, 0.23), strict=True):
-            axes.scatter([peaks[key]], [row + offset], s=25, marker=markers[key],
+        for key, offset in zip(variants, (-0.34, -0.115, 0.115, 0.34), strict=True):
+            axes.scatter([peaks[key]], [row + offset], s=25, marker=markers[key], edgecolors="white", linewidths=0.4,
                          c=CRITICAL, zorder=3, label=fleet_variant(*key) if row == 0 else None)
     rating_line(axes)
     axes.text(100, 1.02, "Nennstrom", transform=axes.get_xaxis_transform(),
-              ha="center", color=TEXT, fontsize=10)
+              ha="center", color=TEXT, fontsize=11)
     axes.set_yticks(range(len(groups)), [f"{grid} · Basis ×{german_number(base, 1)}" for grid, base in groups])
     axes.set_ylim(len(groups) - 0.5, -0.5)
     axes.set_xlim(0, 130)
-    axes.set_xlabel("Maximale Trafoauslastung in der Märzwoche [%]", color=TEXT)
-    handles, labels = axes.get_legend_handles_labels()
-    axes.legend(handles[:-1], labels[:-1], loc="upper center",
-                bbox_to_anchor=(0.5, -0.25), ncol=3, frameon=False, fontsize=7.3)
+    axes.set_xlabel("Maximale Trafoauslastung in der Märzwoche [%]", color=TEXT, fontsize=11)
+    variant_legend(figure, axes)
     figure.savefig(ROOT / "results/figures/march_network_loading.png")
 
 

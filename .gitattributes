@@ -1,0 +1,5 @@
+# Keep binary reports, figures and compressed data byte-for-byte intact.
+*.pdf binary
+*.png binary
+*.npz binary
+*.gz binary

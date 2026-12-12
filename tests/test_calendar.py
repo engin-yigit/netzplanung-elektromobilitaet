@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from emob_netz.calendar import paired_week
+from emob_netz.calendar import IncompleteWeekError, paired_week
 
 
 class CalendarTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class CalendarTests(unittest.TestCase):
 
     def test_dst_week_is_rejected_instead_of_changing_events(self):
         for grid_start, ev_start in [('2016-03-21', '2020-03-23'), ('2016-10-24', '2020-10-26')]:
-            with self.assertRaisesRegex(ValueError, 'daylight-saving transition'):
+            with self.assertRaises(IncompleteWeekError):
                 paired_week(self.grid, self.ev, grid_start, ev_start)
 
     def test_invalid_week_or_time_basis_is_rejected(self):
@@ -31,7 +31,7 @@ class CalendarTests(unittest.TestCase):
             paired_week(self.grid, self.ev, '2016-02-08', '2020-02-11')
         with self.assertRaises(ValueError):
             paired_week(self.grid.tz_localize(None), self.ev, '2016-02-08', '2020-02-10')
-        with self.assertRaises(ValueError):
+        with self.assertRaises(IncompleteWeekError):
             paired_week(self.grid, self.ev, '2016-12-26', '2020-12-28')
 
 

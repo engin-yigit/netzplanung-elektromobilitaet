@@ -24,7 +24,7 @@ from run_study import (
 )
 
 from emob_netz.operating_cases import OPERATING_CASES
-from emob_netz.thermal import hotspot_rise
+from emob_netz.thermal import SENSITIVITY_K22, hotspot_rise, winding_parameters
 
 FLEETS = OPERATING_CASES["fleets"]
 FIELD = OPERATING_CASES["field_comparison"]
@@ -141,6 +141,10 @@ def paired_cases(job):
                     rise = hotspot_rise(frame.trafo, ratio)
                     row["loss_ratio"] = float(ratio)
                     row["peak_hotspot_rise_k_after_day1"] = float(rise[WARMUP_STEPS:].max())
+                    sensitivity = hotspot_rise(frame.trafo, ratio, k22=SENSITIVITY_K22)
+                    row["sensitivity_peak_hotspot_rise_k_after_day1"] = float(
+                        sensitivity[WARMUP_STEPS:].max()
+                    )
                     rows.append(row)
                 if (network, scale, seed, threshold, grid_start) == (
                     GRIDS[0],
@@ -176,6 +180,8 @@ def delay_case(
     latency,
     threshold=THRESHOLDS[0],
     previous_power=None,
+    *,
+    trace=None,
 ):
     """Use ideal state knowledge and apply the delay after computing the setpoint."""
     first = int(pairs.vehicle_step.iloc[0])
@@ -217,6 +223,8 @@ def delay_case(
         dep = home[:, v] & ~home[:, v + 1]
         deficits.append(float(np.max(baseline[:, v + 1][dep] - e[dep], initial=0)))
         missed += float(np.maximum(0, unserved - unmet[:, v]).sum())
+        if trace is not None:
+            trace.append(metrics)
         rows.append(metrics)
     return dict(
         delay_minutes=latency * 15,
@@ -269,6 +277,7 @@ def main():
         blocks = list(pool.map(paired_cases, jobs))
     result = dict(
         demand_sha256=archives,
+        winding_model=winding_parameters(),
         charger_comparison=matched,
         seasonal_sessions=field,
         network_cases=[row for rows, _, _ in blocks for row in rows],

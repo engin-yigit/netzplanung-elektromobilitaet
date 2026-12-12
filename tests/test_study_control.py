@@ -95,6 +95,37 @@ class StudyDecisionTests(unittest.TestCase):
         self.assertEqual(cap, 11.)
         self.assertEqual(len(grid.calls), 1)
 
+    def test_lower_transformer_target_keeps_line_limits_and_release_gap(self):
+        grid = Grid.__new__(Grid)
+        grid.ids = [0]
+        grid.evbranch = grid.linebranch = np.array([1])
+        grid.net = SimpleNamespace(
+            res_trafo=pd.DataFrame({'loading_percent': [96.]}),
+            res_line=pd.DataFrame({'loading_percent': [97.]}),
+            res_bus=pd.DataFrame({'vm_pu': [1.]}))
+        self.assertFalse(grid.affected().any())
+        grid.trafo_target_percent = 95.
+        self.assertTrue(grid.affected().all())
+        grid.net.res_trafo.loc[0, 'loading_percent'] = 94.
+        self.assertFalse(grid.affected().any())
+        self.assertTrue(update_hold(grid, np.array([True])).all())
+        grid.net.res_trafo.loc[0, 'loading_percent'] = 93.
+        self.assertFalse(update_hold(grid, np.array([True])).any())
+
+    def test_target_changes_power_search_but_not_overload_definition(self):
+        e, active, zero, home, proposal = charging_request()
+        grid = LinearGrid(54.)
+        grid.trafo_target_percent = 95.
+        raw = grid.solve(proposal[2])
+        self.assertEqual(raw['trafo'], 98.)
+        self.assertFalse(bad(raw))
+        _, metrics, cap = choose_control(
+            grid, e, active, zero, home, zero, 1., 1.,
+            np.array([True, True]), proposal, raw)
+        self.assertLess(cap, 11.)
+        self.assertLessEqual(metrics['trafo'], 95.)
+        self.assertGreater(metrics['trafo'], 94.6)
+
     def test_control_reports_failure_when_floor_cannot_fix_overload(self):
         e, active, zero, home, proposal = charging_request()
         grid = LinearGrid(95.)

@@ -3,6 +3,10 @@ import numpy as np
 import pandas as pd
 
 
+class IncompleteWeekError(ValueError):
+    """A boundary or clock change prevents a complete 672-step week."""
+
+
 def paired_week(grid_time, vehicle_time, grid_start, vehicle_start):
     """Match each complete Monday-to-Monday week by weekday and local time. Grid timestamps are time-zone-aware and synthetic vehicle profiles use local clock labels. Exclude daylight-saving transition weeks to preserve driving events and charging energy. Treat each weekly block independently."""
     grid, vehicle = pd.DatetimeIndex(grid_time).as_unit('ns'), pd.DatetimeIndex(vehicle_time).as_unit('ns')
@@ -27,7 +31,7 @@ def paired_week(grid_time, vehicle_time, grid_start, vehicle_start):
         end = start + pd.DateOffset(days=7)
         selected = np.flatnonzero((index >= start) & (index < end))
         if len(selected) != 672 or index[selected[0]] != start:
-            raise ValueError('Incomplete block or daylight-saving transition week')
+            raise IncompleteWeekError('Incomplete block or daylight-saving transition week')
         positions.append(selected)
     g, v = grid[positions[0]], vehicle[positions[1]]
     if not (np.array_equal(g.weekday, v.weekday) and np.array_equal(g.hour, v.hour)

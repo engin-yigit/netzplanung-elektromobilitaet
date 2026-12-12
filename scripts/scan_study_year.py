@@ -5,11 +5,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from run_study import Grid,C,ROOT,OUT,history,paired_week,bad,summarize
 import pandas as pd,numpy as np
 from concurrent.futures import ProcessPoolExecutor
+from emob_netz.calendar import IncompleteWeekError
 from emob_netz.operating_cases import OPERATING_CASES
 YEAR=ROOT/'results/generated/year_screen';YEAR.mkdir(parents=True,exist_ok=True)
 ANNUAL = OPERATING_CASES["annual_scan"]
 FLEETS = OPERATING_CASES["fleets"]
 STRESS = OPERATING_CASES["stress_case"]
+OMITTED_WEEK_REASON = "Unvollständiger Block oder Woche mit Zeitumstellung"
 
 def scan(label, mobility=None, threshold=FLEETS["start_thresholds"][0], scale=None, reuse=True):
     path=YEAR/f'{label}.json'
@@ -26,14 +28,21 @@ def scan(label, mobility=None, threshold=FLEETS["start_thresholds"][0], scale=No
         if (not matching or not (YEAR/f'{label}.csv').is_file()
                 or cached['demand_sha256'] != hashlib.sha256(source.read_bytes()).hexdigest()):
             raise ValueError('Cached inputs differ. Use a new output directory')
+        # Older scans stored the internal exception message in the public report.
+        for week in cached["omitted_weeks"]:
+            if week["reason"] == "Incomplete block or daylight-saving transition week":
+                week["reason"] = OMITTED_WEEK_REASON
         return cached
     grid=Grid(spec)
     with np.load(source) as z:d=z['drive'];h=z['home'];ext=z['external'];clock=pd.DatetimeIndex(z['time'])
     e,p,u=history(d,h,ext,threshold=threshold);rows=[];blocks=[];omitted=[]
     for start in pd.date_range(ANNUAL["first_grid_monday"], ANNUAL["last_grid_monday"], freq='7D'):
         vehicle=start+pd.Timedelta(days=ANNUAL["vehicle_offset_days"])
-        try:m=paired_week(grid.time,clock,str(start.date()),str(vehicle.date()))
-        except ValueError as exc:omitted.append(dict(grid_start=str(start.date()),reason=str(exc)));continue
+        try:
+            m = paired_week(grid.time, clock, str(start.date()), str(vehicle.date()))
+        except IncompleteWeekError:
+            omitted.append(dict(grid_start=str(start.date()), reason=OMITTED_WEEK_REASON))
+            continue
         block=dict(label=f'critical_{start.date()}',grid_start=str(start.date()),vehicle_start=str(vehicle.date()))
         blocks.append(block)
         for pair in m.itertuples(index=False):

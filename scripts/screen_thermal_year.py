@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from emob_netz.thermal import temperature_rises
+from emob_netz.thermal import SENSITIVITY_K22, WINDING_K22, temperature_rises, winding_parameters
 from emob_netz.operating_cases import OPERATING_CASES
 from emob_netz.presentation import fleet_variant
 from verify_delivery import verify_thermal
@@ -43,7 +43,7 @@ def thermal_snapshot(clock, load, oil, winding, i, minute):
     )
 
 
-def thermal_peaks(clock, loading, loss_ratio):
+def thermal_peaks(clock, loading, loss_ratio, *, k22=WINDING_K22):
     """Carry both states through adjacent intervals and reinitialize after each gap."""
     if (
         len(clock) != len(loading)
@@ -66,7 +66,7 @@ def thermal_peaks(clock, loading, loss_ratio):
                 "Thermal section ends during the 24-hour warm-up"
             )
         load = loading[start:stop]
-        oil, winding = temperature_rises(load, loss_ratio)
+        oil, winding = temperature_rises(load, loss_ratio, k22=k22)
         sections.append(
             dict(
                 start=clock[start].isoformat(),
@@ -146,6 +146,10 @@ def screen_case(run, loss_ratio, archive):
         or (load > 100.000001).sum() / 4 != run["hours_above_rating"]
     ):
         raise ValueError(f"The load series differs from mobility_year.json: {path.name}")
+    main = thermal_peaks(clock, load, loss_ratio)
+    sensitivity = thermal_peaks(clock, load, loss_ratio, k22=SENSITIVITY_K22)
+    if main["top_oil_peak"] != sensitivity["top_oil_peak"]:
+        raise ValueError("Winding response changed the independent top-oil result")
     case = dict(
         seed=seed,
         threshold=threshold,
@@ -153,7 +157,9 @@ def screen_case(run, loss_ratio, archive):
         loading_float64_le_sha256=hashlib.sha256(
             load.astype("<f8").tobytes()
         ).hexdigest(),
-        **thermal_peaks(clock, load, loss_ratio),
+        **main,
+        sensitivity_hotspot_peak=sensitivity["hotspot_peak"],
+        sensitivity_at_max_load_interval_end=sensitivity["at_max_load_interval_end"],
     )
     return case, steps, load
 
@@ -185,6 +191,7 @@ def calculate(archive=None):
         base_pq_scale=2.5,
         loss_ratio=ratio,
         ambient_c=AMBIENT_C,
+        winding_model=winding_parameters(),
         warmup_hours_per_section=WARMUP / 4,
         portable_loads=str(PORTABLE_LOADS.relative_to(ROOT)),
         cases=cases,
@@ -208,7 +215,10 @@ def main():
         verify_thermal(saved)
         # Compare calendars and load checksums exactly. Allow rounding error in temperatures.
         for current, previous in zip(report["cases"], saved["cases"]):
-            for key in ("hotspot_peak", "top_oil_peak", "at_max_load_interval_end"):
+            for key in (
+                "hotspot_peak", "top_oil_peak", "at_max_load_interval_end",
+                "sensitivity_hotspot_peak", "sensitivity_at_max_load_interval_end",
+            ):
                 for name, value in current[key].items():
                     if isinstance(value, float):
                         np.testing.assert_allclose(

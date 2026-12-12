@@ -3,6 +3,13 @@
     "1042": "49b0c32adb183af6e3eec676cd84e833c273395dcb93b7e9493accfdba182920",
     "2042": "54b696b531ee36cc91d8af3b9bbef8e8700feb40778ec96e32c8d0ef55f800e3"
   },
+  "winding_model": {
+    "time_constant_minutes": 4.0,
+    "k22": 2.0,
+    "effective_minutes": 8.0,
+    "sensitivity_k22": 1.0,
+    "sensitivity_effective_minutes": 4.0
+  },
   "charger_comparison": [
     {
       "seed": 1042,
@@ -259,7 +266,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 37.94716406735627
+      "peak_hotspot_rise_k_after_day1": 36.42746742579837,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 37.94716406735627
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -280,7 +288,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 20.305663603647748
+      "peak_hotspot_rise_k_after_day1": 20.243872035125076,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 20.305663603647748
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -301,7 +310,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 26.31878363716521
+      "peak_hotspot_rise_k_after_day1": 26.04875501427524,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 26.31878363716521
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -322,7 +332,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 18.66907438415396
+      "peak_hotspot_rise_k_after_day1": 18.664462799825223,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 18.66907438415396
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -343,7 +354,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 33.27284044321663
+      "peak_hotspot_rise_k_after_day1": 33.21298005753801,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 33.27284044321663
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -364,7 +376,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 27.356825065128817
+      "peak_hotspot_rise_k_after_day1": 27.3032389402305,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 27.356825065128817
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -385,7 +398,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 31.596237226851038
+      "peak_hotspot_rise_k_after_day1": 30.902277512119483,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 31.596237226851038
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -406,7 +420,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 23.376117720531276
+      "peak_hotspot_rise_k_after_day1": 23.350963537305667,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 23.376117720531276
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -427,7 +442,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 28.783930555434146
+      "peak_hotspot_rise_k_after_day1": 28.690492985099752,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 28.783930555434146
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -448,7 +464,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 24.33786226183335
+      "peak_hotspot_rise_k_after_day1": 24.233091819881462,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 24.33786226183335
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -469,7 +486,8 @@
       "trafo_over_h": 0.25,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 62.234322787181014
+      "peak_hotspot_rise_k_after_day1": 60.136355297321934,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 62.234322787181014
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -490,7 +508,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 39.69593767204734
+      "peak_hotspot_rise_k_after_day1": 39.41115969020099,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 39.69593767204734
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -511,7 +530,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 36.557265299578916
+      "peak_hotspot_rise_k_after_day1": 36.100829159540766,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 36.557265299578916
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -532,7 +552,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 24.652779589945734
+      "peak_hotspot_rise_k_after_day1": 24.491618845864615,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 24.652779589945734
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -553,7 +574,8 @@
       "trafo_over_h": 0.25,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 61.39778448364154
+      "peak_hotspot_rise_k_after_day1": 61.08648766933885,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 61.39778448364154
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -574,7 +596,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 36.43677187297214
+      "peak_hotspot_rise_k_after_day1": 36.40067704494702,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 36.43677187297214
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -595,7 +618,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 50.59542681826069
+      "peak_hotspot_rise_k_after_day1": 50.29716555143184,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 50.59542681826069
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -616,7 +640,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 31.70290719930146
+      "peak_hotspot_rise_k_after_day1": 31.629204710777326,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 31.70290719930146
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -637,7 +662,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 51.941339347150695
+      "peak_hotspot_rise_k_after_day1": 51.58700035023426,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 51.941339347150695
     },
     {
       "network": "1-LV-rural2--0-sw",
@@ -658,7 +684,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 3.7500000000000004,
-      "peak_hotspot_rise_k_after_day1": 33.59850938933286
+      "peak_hotspot_rise_k_after_day1": 33.326580593592254,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 33.59850938933286
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -679,7 +706,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 28.323929590465852
+      "peak_hotspot_rise_k_after_day1": 27.449380919619806,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 28.323929590465852
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -700,7 +728,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 19.90017008182275
+      "peak_hotspot_rise_k_after_day1": 19.82129709972392,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 19.90017008182275
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -721,7 +750,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 19.805351080273883
+      "peak_hotspot_rise_k_after_day1": 19.668602425363567,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 19.805351080273883
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -742,7 +772,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 17.43847762137323
+      "peak_hotspot_rise_k_after_day1": 17.417879947207826,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 17.43847762137323
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -763,7 +794,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 27.21399030154707
+      "peak_hotspot_rise_k_after_day1": 27.129774537825732,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 27.21399030154707
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -784,7 +816,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 20.31510896580312
+      "peak_hotspot_rise_k_after_day1": 20.283393519052005,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 20.31510896580312
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -805,7 +838,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 24.068766926096195
+      "peak_hotspot_rise_k_after_day1": 24.01808737764609,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 24.068766926096195
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -826,7 +860,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 18.883945455076674
+      "peak_hotspot_rise_k_after_day1": 18.690375282396523,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 18.883945455076674
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -847,7 +882,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 24.095185026387973
+      "peak_hotspot_rise_k_after_day1": 24.017257310216973,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 24.095185026387973
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -868,7 +904,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 19.195902293554987
+      "peak_hotspot_rise_k_after_day1": 19.125565120873148,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 19.195902293554987
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -889,7 +926,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 52.27328347736125
+      "peak_hotspot_rise_k_after_day1": 51.736993854567466,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 52.27328347736125
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -910,7 +948,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 39.80242254167239
+      "peak_hotspot_rise_k_after_day1": 39.431664340451235,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 39.80242254167239
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -931,7 +970,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 24.71049491917367
+      "peak_hotspot_rise_k_after_day1": 24.511586659233483,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 24.71049491917367
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -952,7 +992,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 23.133036872065315
+      "peak_hotspot_rise_k_after_day1": 22.83045003462882,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 23.133036872065315
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -973,7 +1014,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 52.70674438461682
+      "peak_hotspot_rise_k_after_day1": 52.30850580984402,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 52.70674438461682
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -994,7 +1036,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 25.388417331708563
+      "peak_hotspot_rise_k_after_day1": 25.195923360181848,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 25.388417331708563
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -1015,7 +1058,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 45.109820502360314
+      "peak_hotspot_rise_k_after_day1": 45.07633227366054,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 45.109820502360314
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -1036,7 +1080,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 25.02720555364121
+      "peak_hotspot_rise_k_after_day1": 24.702541560536705,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 25.02720555364121
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -1057,7 +1102,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 44.701656400788856
+      "peak_hotspot_rise_k_after_day1": 44.343765291234824,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 44.701656400788856
     },
     {
       "network": "1-LV-rural3--0-sw",
@@ -1078,7 +1124,8 @@
       "trafo_over_h": 0.0,
       "below_095_h": 0.0,
       "loss_ratio": 4.0,
-      "peak_hotspot_rise_k_after_day1": 25.083977776920165
+      "peak_hotspot_rise_k_after_day1": 24.759663563983274,
+      "sensitivity_peak_hotspot_rise_k_after_day1": 25.083977776920165
     }
   ],
   "delay": [
