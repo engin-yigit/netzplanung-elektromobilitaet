@@ -1,6 +1,6 @@
 # Elektromobilität im Niederspannungsnetz
 
-*Modellstudie mit Python und pandapower · Ländliche SimBench-Referenznetze · Stand 12. Dezember 2026*
+*Modellstudie mit Python und pandapower · Ländliche SimBench-Referenznetze · Stand 13. Dezember 2026*
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-blue) ![pandapower 3.4.0](https://img.shields.io/badge/pandapower-3.4.0-orange) ![Code unter MIT](https://img.shields.io/badge/Code-MIT-green)
 
@@ -103,9 +103,7 @@ Im Hauptmodell reagiert die Wicklung mit einer effektiven Zeitkonstante von 8 Mi
 
 **Vollständige lokale Neuberechnung am 12.12.2026.** In einer separaten Kopie mit leeren Rechencaches liefen alle 25 Schritte erfolgreich durch. **Alle 41 Tests bestanden.** Die 63 Fallentscheidungen und alle verglichenen technischen Kennwerte stimmten mit den gespeicherten Ergebnissen überein. Das gilt auch für beide thermischen Modellvarianten und die Vergleiche zur Mittelspannung und zum Regelziel über jeweils 21 Variantenwochen. Die [Methodik](METHODIK.md#vollständige-lokale-neuberechnung) erläutert den Vergleich. Das [Prüfprotokoll der Neuberechnung](results/data/reproduction_2026-12-12.json) enthält die Ergebnisse je Datei.
 
-**Paketprüfung vom 29.11.2026.** Das [Prüfprotokoll](results/data/validation.json) dokumentiert die damals bestandenen 37 Tests, die Leistungs- und Energiebilanzen der Grundstudie sowie die Prüfung ausgewählter Betriebspunkte mit dem 400-kVA-Trafo. Seitdem kamen zwei Tests zur Wicklungszeitkonstante und zwei Tests zum Traforegelziel hinzu. Letztere prüfen unter anderem die Freigabeschwelle und die unveränderte Definition der Trafoüberlast.
-
-**Früherer Vergleich der Grundstudie.** Der [Reproduktionsvergleich](results/data/reproduction_check.json) bestätigt alle 63 Fallentscheidungen (61 berechnete Fälle und zwei verworfene Eingaben). Für die dort genannten 52 Tests fehlen Ausführungsdatum, Codeversion und Testliste. Der Nachweis beschränkt sich auf die Grundstudie.
+Die [früheren Prüfungen der Grundstudie](METHODIK.md#frühere-prüfungen-der-grundstudie) sind mit ihrem jeweiligen Prüfumfang dokumentiert.
 
 **Lokale Kurzprüfung.** `verify_delivery.py` prüft die gespeicherten Ergebnisse einschließlich der vier Stressvarianten und der 21 Variantenwochen auf Vollständigkeit und Konsistenz. Aus den vier [Trafolastreihen](data/thermal_loads.npz) berechnet es die Erwärmung neu. Am Referenzzeitpunkt prüft es die Trafoauslastung durch erneute AC-Lastflüsse ohne EV (57,00 %) und mit 146,77 kW Heimladeleistung (117,66 %).
 

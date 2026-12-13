@@ -1,6 +1,6 @@
 # Methodik und Reproduktion
 
-**Stand: 12. Dezember 2026**
+**Stand: 13. Dezember 2026**
 
 ## Fragestellung und Versuchsplan
 
@@ -141,7 +141,9 @@ Der separat aus den lokalen Rohdaten erzeugte NOW-Aggregatbericht stimmte bytege
 
 ### Frühere Prüfungen der Grundstudie
 
-Die [Paketprüfung vom 29.11.2026](results/data/validation.json) weist 37 bestandene Tests aus. Ihre vier Scans über jeweils 343 Tage gehören zur Grundstudie (drei Fahrbedarfsstufen und ein Reservetest mit Referenzbedarf). Die vier Kombinationen aus Flotte und Ladeschwelle prüft `verify_delivery.py` gesondert anhand der gespeicherten Ergebnisse.
+Die [Paketprüfung vom 29.11.2026](results/data/validation.json) weist 37 bestandene Tests aus und dokumentiert die Leistungs- und Energiebilanzen der Grundstudie sowie ausgewählte Betriebspunkte mit dem 400-kVA-Trafo. Ihre vier Scans über jeweils 343 Tage gehören zur Grundstudie (drei Fahrbedarfsstufen und ein Reservetest mit Referenzbedarf). Die vier Kombinationen aus Flotte und Ladeschwelle prüft `verify_delivery.py` gesondert anhand der gespeicherten Ergebnisse.
+
+Bis zur Neuberechnung am 12.12.2026 kamen zwei Tests zur Wicklungszeitkonstante und zwei zum Traforegelziel hinzu. Letztere prüfen unter anderem die Freigabeschwelle und die unveränderte Definition der Trafoüberlast. Damit umfasste der Testlauf 41 Tests.
 
 Der [Reproduktionsvergleich der Grundstudie](results/data/reproduction_check.json) dokumentiert 63 übereinstimmende Entscheidungen in einer separaten Linux-Umgebung mit leeren Rechencaches. Davon entfallen 61 auf berechnete Fälle und zwei auf verworfene Eingaben. Die Prüfsummen der beiden SimBEV-Archive stimmen mit `data/simbev_manifest.json` überein. Der Vergleich nennt 52 Tests, aber weder Ausführungsdatum noch Codeversion oder Testliste. Wie sich diese Tests von den 37 der Paketprüfung unterscheiden, lässt sich aus den Aufzeichnungen nicht bestimmen. Der Vergleich belegt keine separate Neuberechnung der erweiterten Stressvarianten, der 21 Variantenwochen oder der thermischen Ergebnisse.
 
