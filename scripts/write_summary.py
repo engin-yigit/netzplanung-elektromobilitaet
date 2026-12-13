@@ -4,6 +4,7 @@ from functools import partial
 import json
 from pathlib import Path
 import sys
+import re
 from matplotlib import get_data_path
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Table,TableStyle,PageBreak
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
@@ -14,7 +15,6 @@ from reportlab.pdfbase.ttfonts import TTFont
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from emob_netz.operating_cases import STUDY_CONFIG
-from emob_netz.presentation import fleet_variant
 from report_values import departure_deficits, replacement_comparison, reserve_comparison, sensitivity_values, thermal_comparison
 FONT = Path(get_data_path()) / 'fonts' / 'ttf'
 for face, filename in [('DejaVu', 'DejaVuSans.ttf'), ('DejaVu-Bold', 'DejaVuSans-Bold.ttf')]:
@@ -29,7 +29,7 @@ DATA_SOURCES = (
     'unter der <link href="https://opendatacommons.org/licenses/odbl/1-0/" color="#116b72">Open Database License 1.0</link>. '
     'Eigene Auswertung der <link href="https://www.govdata.de/suche/daten/einfach-zu-hause-laden-studie-zum-ladeverhalten-von-privatpersonen-mit-elektrofahrzeug-und-eige" color="#116b72">NOW-Befragung</link> '
     '(<link href="https://creativecommons.org/licenses/by/4.0/" color="#116b72">CC BY 4.0</link>). '
-    '<link href="https://www.now-gmbh.de/wp-content/uploads/2025/01/Einfach-zu-Hause-laden_Studie_Leitstelle-Ladeinfrastruktur.pdf" color="#116b72">NOW-Studienbericht</link> · '
+    '<link href="https://www.now-gmbh.de/wp-content/uploads/2025/01/Einfach-zu-Hause-laden_Studie_Leitstelle-Ladeinfrastruktur.pdf" color="#116b72">NOW-Studienbericht</link> | '
     '<link href="https://www.pandapower.org/references/" color="#116b72">pandapower (Thurner et al.)</link>.'
 )
 styles=getSampleStyleSheet()
@@ -45,6 +45,7 @@ styles.add(ParagraphStyle(name='HeaderCell', parent=styles['StudyCell'],
 
 
 def p(text, style='StudyBody'):
+    text = re.sub(r"(?<=\d) (?=(?:%|°C|kWh|kVA|kW|pu|min|K|h)(?!\w))", "&nbsp;", text)
     return Paragraph(text, styles[style])
 
 
@@ -82,125 +83,147 @@ def footer(canvas,doc,*,edition_date):
     canvas.drawString(42,26,f'Elektromobilität im Niederspannungsnetz | Kurzfassung | Stand {edition_date:%d.%m.%Y}')
     canvas.drawRightString(A4[0]-42,26,f'Seite {doc.page}/2')
 
+def german_number(number, places=1):
+    return f"{number:.{places}f}".replace(".", ",")
+
+
+def percent(number):
+    return german_number(number, 0 if round(number, 1) == 100 or float(number).is_integer() else 1)
+
+
+def base_options(study, reference):
+    rows = [["Option", "Trafo max. [%]", "Leitung max. [%]", "U min. [pu]", "Verletzung [h]"]]
+    for label, result in (
+        ("250 kVA, ungesteuert", reference["baseline"]),
+        ("250 kVA, ideal gesteuert", reference["controlled"]),
+        ("400 kVA, ungesteuert", study["single400_comparison"]["summary"]),
+        ("2 × 250 kVA parallel, ungesteuert", study["reinforcement_comparison"]["summary"]),
+    ):
+        rows.append([label, percent(result["max_trafo_percent"]), percent(result["max_line_percent"]),
+                     german_number(result["min_voltage_pu"], 4), german_number(result["violation_hours"], 2)])
+    return table(rows, [163, 75, 85, 78, 90])
+
+
+def limits():
+    return p(
+        "SimBench rural2 ist ein Referenznetz und bildet keine konkrete Station ab. Die 2,5-fache Basislast "
+        "dient als Stresstest und erlaubt keine Lastprognose. Die beiden synthetischen Flotten zeigen Varianten "
+        "ohne Aussage zur Eintrittswahrscheinlichkeit. Die symmetrische Rechnung liefert keine einzelnen "
+        "Phasenspannungen. Für eine Investition braucht es Lastmessungen, die Phasenaufteilung, Trafodaten "
+        "und eine Prüfung von Schutz und Kosten. Wie viel Betriebsreserve die verzögerte Regelung erfordert, "
+        "bleibt offen.", "StudyNote"
+    )
+
+
 def main():
-    r=json.loads((ROOT/'results/data/study_results.json').read_text());cases={x['spec']['label']:x for x in r['cases']};years={x['label']:x['summary'] for x in r['year_screen']['cases']}
-    no_ev=json.loads((ROOT/'results/data/no_ev_stress_comparison.json').read_text())
-    headroom=json.loads((ROOT/'results/data/control_headroom_sensitivity.json').read_text())
-    interventions = json.loads((ROOT / 'results/data/interventions.json').read_text())
-    thermal = json.loads((ROOT / 'results/data/thermal_year.json').read_text())
-    service_limit = STUDY_CONFIG['service_max_additional_departure_deficit_kwh']
-    coincidence = json.loads((ROOT / 'results/data/charging_coincidence.json').read_text())
-    static = coincidence['static_at_base_net_import_peak']
-    sensitivity_peak = max(c['sensitivity_hotspot_peak']['rise_k'] for c in thermal['cases'])
-    winding = thermal['winding_model']
-    higher = max(headroom['cases'], key=lambda c: c['base_pq_scale'])
+    def read(name):
+        return json.loads((ROOT / "results/data" / name).read_text())
+
+    study = read("study_results.json")
+    cases = {c["spec"]["label"]: c for c in study["cases"]}
+    years = {c["label"]: c["summary"] for c in study["year_screen"]["cases"]}
+    reference = cases["critical_base250_all_86"]
+    interventions = read("interventions.json")
+    thermal = read("thermal_year.json")
+    service_limit = STUDY_CONFIG["service_max_additional_departure_deficit_kwh"]
+    coincidence = read("charging_coincidence.json")
+    static = coincidence["static_at_base_net_import_peak"]
     deficits = departure_deficits(interventions)
     affected = sum(value > service_limit for value in deficits)
-    weeks = [week for run in interventions for week in run['weeks']]
+    weeks = [week for run in interventions for week in run["weeks"]]
     replacement = replacement_comparison(weeks)
     reserve = reserve_comparison(weeks)
     _, base, changed = sensitivity_values()
     _, _, hottest, _ = thermal_comparison(thermal)
-    k=cases['critical_base250_all_86'];single=r['single400_comparison']['summary'];parallel=r['reinforcement_comparison']['summary'];events=r['rating_exceedance_events']
-    def german_number(x,n=1):return f'{x:.{n}f}'.replace('.',',')
-    if k["service"]["additional_unserved_driving_kwh"] != reserve["extra_drive_kwh"]:
+    if reference["service"]["additional_unserved_driving_kwh"] != reserve["extra_drive_kwh"]:
         raise ValueError("Report the additional unserved drive energy separately")
-    reference_name = fleet_variant(1042, 1.0)
-    story=[p('Elektromobilität im Niederspannungsnetz','StudyTitle'),p('Kurzfassung der Modellstudie zur Netzplanung','StudyHeading')]
-    story += [
+    story = [
+        p("Elektromobilität im Niederspannungsnetz", "StudyTitle"),
+        p("Kurzfassung der Modellstudie mit pandapower", "StudyNote"),
         callout(
-            f'<b>Bei ursprünglicher Last reicht der 250-kVA-Trafo aus.</b> Die Referenzflotte erreicht über 343 Tage '
-            f'höchstens {german_number(years["reference"]["max_trafo_percent"])} %. Bei 2,5-facher Wirk- und Blindlast und '
-            'fester Mittelspannung von 1,025 pu hält die ideale Regelung den Nennstrom ein. '
-            f'In {affected} von {len(interventions)} Varianten übersteigt das zusätzliche Abfahrtsdefizit jedoch '
-            f'{german_number(service_limit)} kWh. Mit 15 Minuten Stellverzug bleibt in jeder Variante eine Überlast. '
-            'Mit 400 kVA bleibt die Spannung bei 1,025 pu im engeren Band, bei 1,00 pu fällt sie darunter.'
+            "<b>Reichen 250 kVA für 86 private Ladepunkte?</b><br/>"
+            "Bei ursprünglicher Basislast reicht der 250-kVA-Trafo für die Referenzflotte aus. "
+            f"In 343 Tagen erreicht er höchstens <b>{german_number(years['reference']['max_trafo_percent'])} %</b>. "
+            "Im Stresstest mit 2,5-facher Basislast steigt die Auslastung ohne Steuerung auf "
+            f"<b>{german_number(years['base250']['max_trafo_percent'])} %</b>. Die ideale Steuerung hält "
+            "den Nennstrom ein. Reagiert sie 15 Minuten später, bleibt der Trafo zeitweise überlastet."
         ),
-        p('Warum die statische Rechnung zu einem anderen Ergebnis kommt', 'StudyHeading'),
-        p(f'Bei 86 Ladepunkten ergibt die FNN-Interpolation am höchsten Nettobezug der Basislast '
-          f'{german_number(static["FNN"]["trafo_loading_percent"])} % Trafoauslastung, mit ländlichem Zuschlag '
-          f'{german_number(static["FNN_rural"]["trafo_loading_percent"])} %. Mit Zuschlag sind das '
-          f'{german_number(static["FNN_rural"]["ev_kw"])} kW Ladeleistung. In der Zeitreihe über 343 Tage '
-          f'erreicht die Flotte höchstens {german_number(coincidence["peak_power"]["ev_kw"])} kW. '
-          'Ladeleistung und Trafoauslastung erreichen ihre Spitzen zu verschiedenen Zeiten.'),
+        p("Wann fallen die Lastspitzen zusammen?", "StudyHeading"),
+        p("Im SimBench-Netz rural2 kann jedes der 86 Fahrzeuge zu Hause mit bis zu 11 kW laden. "
+          "Wie stark der Trafo belastet wird, hängt davon ab, wann die Haushalte Strom beziehen, "
+          "Photovoltaikanlagen einspeisen und Fahrzeuge laden. Die Rechnung erfasst jede Viertelstunde von 49 vollständigen Wochen."),
+        p("Die statische Rechnung setzt die gleichzeitige Ladeleistung beim höchsten Nettobezug der Basislast an. "
+          "Mit den Gleichzeitigkeitsfaktoren des Forums Netztechnik/Netzbetrieb im VDE (FNN) ergibt sich "
+          f"eine Trafoauslastung von {german_number(static['FNN']['trafo_loading_percent'])} %, mit ländlichem "
+          f"Zuschlag von {german_number(static['FNN_rural']['trafo_loading_percent'])} %. "
+          f"In der Zeitreihe ist der Trafo bei der höchsten Ladeleistung von {german_number(coincidence['peak_power']['ev_kw'], 0)} kW "
+          f"dagegen nur zu {german_number(coincidence['peak_power']['trafo_loading_percent'])} % ausgelastet. "
+          "Seine eigene Spitze tritt zu einer anderen Zeit auf."),
+        p("Was ändert die Wahl der Wochen?", "StudyHeading"),
+        p("Im Stresstest steigen Wirk- und Blindleistung der vorhandenen Lasten auf das 2,5-Fache. "
+          "Photovoltaik und Ladebedarf bleiben gleich. Die Mittelspannung liegt bei 1,025 pu, "
+          "wobei 1,000 pu der Nennspannung entspricht."),
+        p(f"In vier ausgewählten Wochen erreicht die Referenzflotte A bei sofortigem Laden höchstens "
+          f"{german_number(cases['base250_86']['baseline']['max_trafo_percent'])} %. Die höchste Auslastung "
+          "fällt jedoch in eine Märzwoche außerhalb dieser Auswahl. "
+          f"Über die 343 Tage liegt der Trafostrom bei Flotte A insgesamt {german_number(study['rating_exceedance_events']['total_hours'], 2)} Stunden über dem Nennstrom."),
+        p("Grundstudie mit acht kritischen Wochen", "StudyHeading"),
+        p("Die Grundstudie vergleicht vier Optionen für Flotte A bei 100 % Ladeschwelle. "
+          "Auf jede Woche folgen 48 Stunden, in denen die Regelung aktiv bleibt. "
+          "Als Grenzverletzung zählt eine Auslastung von Trafo oder Leitungen über 100 % "
+          "oder eine Spannung außerhalb des Bandes von 0,900 bis 1,100 pu."),
+        p("Tabelle 1. Höchste Auslastung, niedrigste Spannung und Dauer der Grenzverletzungen", "StudyCaption"),
+        base_options(study, reference),
+        p("Die ideale Steuerung vermeidet alle elektrischen Grenzverletzungen. Bei der Abfahrt fehlen gegenüber "
+          f"ungesteuertem Laden höchstens <b>{german_number(reference['service']['max_additional_departure_deficit_kwh'], 3)} kWh</b> "
+          "in der Batterie. Wie stark dieses Ergebnis von der Fahrzeugflotte abhängt, zeigt der erweiterte Vergleich."),
+        PageBreak(),
+        p("Zwei Flotten und zwei Ladeschwellen", "StudyHeading"),
+        p("Die Fahrzeuge der Flotten A und B beginnen zu laden, sobald der Ladezustand je nach Variante unter 100 % bzw. 85 % liegt. "
+          "In den Vergleich gehen alle Wochen ein, in denen bei ungesteuertem Laden am 250-kVA-Trafo eine "
+          "Überlast auftritt oder die Spannung das engere Band von 0,950 bis 1,050 pu verlässt. "
+          f"So ergeben sich {len(weeks)} Kombinationen aus Variante und Woche. Hier zählen nur Abfahrten innerhalb der Woche."),
+        p("Wie viel Energie fehlt bei der Abfahrt?", "StudyHeading"),
+        p(f"Die ideale Steuerung hält den Nennstrom ein, doch in {affected} von {len(interventions)} Varianten "
+          f"fehlen bei mindestens einer Abfahrt mehr als die zugelassenen {german_number(service_limit)} kWh. "
+          f"Das größte zusätzliche Defizit beträgt <b>{german_number(max(deficits), 2)} kWh</b>. "
+          f"Die zusätzliche ungedeckte Fahrenergie bleibt bei {reserve['extra_drive_kwh']:g} kWh."),
+        p(f"Bei 15 Minuten Stellverzug gilt die Leistungsgrenze der vorigen Viertelstunde. "
+          f"Sinkt das Regelziel für die Trafoauslastung von 100 % auf 95 %, bleibt die gesamte Überlastdauer "
+          f"in den ausgewählten Wochen bei {german_number(base['hours'], 2)} Stunden. Das größte zusätzliche "
+          f"Defizit je Abfahrt steigt von {german_number(max(base['deficit']), 2)} auf {german_number(max(changed['deficit']), 2)} kWh."),
+        p("Wie viel Spannungsreserve schafft ein größerer Trafo?", "StudyHeading"),
+        p(f"Bei idealer Regelung fällt die Spannung in {reserve['dip_count']} von {len(weeks)} Fällen für jeweils "
+          f"{reserve['minutes_per_dip_week']} Minuten unter 0,950 pu. Das Minimum von {german_number(reserve['ideal_min_pu'], 4)} pu "
+          "liegt noch im Entscheidungsband."),
+        callout(
+            f"Mit einem einzelnen 400-kVA-Trafo ohne Steuerung steigt die Mindestspannung bei 1,025 pu "
+            f"Mittelspannung von {german_number(replacement['before_pu'], 4)} auf <b>{german_number(replacement['after_pu'], 4)} pu</b>. "
+            f"Die Leitungen erreichen höchstens {german_number(replacement['line_percent'])} %. "
+            f"Bis zur unteren Grenze des engeren Bandes bleiben nur {german_number(reserve['margin_pu'], 4)} pu. "
+            f"Bei 1,000 pu Mittelspannung sinkt das Minimum auf <b>{german_number(min(changed['voltage']), 4)} pu</b>. "
+            f"In {changed['dips']} von {len(weeks)} Fällen fällt die Spannung zeitweise unter 0,950 pu."
+        ),
+        p("Erwärmung des 250-kVA-Trafos", "StudyHeading"),
+        p(f"Im ungesteuerten Stresstest liegt die heißeste Stelle der Wicklung über 340 Tage je Variante "
+          f"höchstens {german_number(hottest['rise_k'])} K über der Umgebung. Das entspricht "
+          f"{german_number(20 + hottest['rise_k'])} °C bei 20 °C und {german_number(hottest['temperature_c'])} °C bei 35 °C Umgebung. "
+          "Die beispielhaften Trafoparameter erlauben keine Lebensdauerprognose."),
+        p("Grenzen", "StudyHeading"),
+        limits(),
+        p("Quellen und Bericht", "StudyCaption"),
+        p('<link href="pdf:Netzplanung_Elektromobilitaet_Bericht_DE.pdf" color="#116b72">Ausführlicher Ergebnisbericht</link> | '
+          '<link href="https://www.vde.com/studie-gzf" color="#116b72">VDE FNN, Gleichzeitigkeit</link> | '
+          '<link href="https://webstore.iec.ch/en/publication/34351" color="#116b72">IEC 60076-7:2018, § 8.2, Gl. (5)–(8), Tab. 4</link>',
+          "StudyNote"),
+        p(DATA_SOURCES, "StudyNote"),
     ]
-    story+=[p('Modell und Datenbasis','StudyHeading'),p('<b>Referenznetz:</b> SimBench 1-LV-rural2--0-sw, 250-kVA-Transformator und vier Niederspannungsabgänge. Im 86-EV-Fall liegt an <b>jedem der 86 geeigneten H0-Knoten ein EV</b>. Das ist vollständige Abdeckung der Modellkandidaten, keine nachgewiesene EV-Quote der realen Haushalte.'),p('<b>Szenario, synthetische Mobilität:</b> SimBEV/MiD-basierte, auf etwa 6.000 / 12.000 / 25.000 km pro Jahr ausgerichtete Bedarfsfälle; NOW-Befragung als Referenz, ohne Bevölkerungsgewichte. Fahrzeugannahme: 60 kWh, 11 kW AC, 90 % Ladewirkungsgrad. SimBench-Lasten und PV bleiben im Basisfall erhalten.')]
-    story+=[p('Entscheidung im Überblick','StudyHeading'),p('Tabelle 1. Betrieb und Eingriffsbedarf im Referenznetz','StudyCaption'),table([
-      ['Betriebsfall','Befund','Einordnung'],
-      ['Basislast, 86 EV; 343 Tage',f'Trafo max. {german_number(years["reference"]["max_trafo_percent"])} % im mittleren Bedarfsfall','Kein Eingriff unter den untersuchten Bedingungen'],
-      ['Basis-P/Q ×2,5; 28 Tage',f'Trafo max. {german_number(cases["base250_86"]["baseline"]["max_trafo_percent"])} %','Kurzer Zeitraum übersieht spätere Engpässe'],
-      ['Derselbe Stressfall; 343 Tage',f'Trafo max. {german_number(years["base250"]["max_trafo_percent"])} %; {german_number(events["total_hours"],2)} h über Nennwert','Steuerung für alle betroffenen Wochen prüfen']
-    ],[155,153,183])]
-    story+=[p('<b>Stressfall, keine Prognose:</b> Die Basis-P/Q-Faktoren 2 und 2,5 wurden nach dem leicht belasteten Basisfall zur Prüfung der Kapazitätsreserve ergänzt. Der EV-Bedarf bleibt gleich. Daraus folgt weder eine reale Lastprognose noch ein automatisch notwendiger Netzausbau.','StudyNote')]
-    story += [
-        p('<b>Auswahl der Wochen.</b> Die acht kritischen Wochen der Referenzflotte A mit 100 % Ladeschwelle '
-          'stammen aus der Grundstudie. Die Erweiterung prüft die Flotten A und B mit jeweils 100 % und 85 % '
-          'Ladeschwelle. Sie erfasst je Variante alle Wochen mit Überlast oder zu geringer Spannungsreserve '
-          'beim ungesteuerten Laden am 250-kVA-Trafo.', 'StudyNote'),
-        p(f'<b>Einzelner 400-kVA-Trafo im erweiterten Vergleich:</b> In {len(weeks)} Variantenwochen erreichen die Leitungen bis zu '
-          f'{german_number(replacement["line_percent"])}&nbsp;%, die niedrigste Spannung liegt bei {german_number(replacement["after_pu"],4)} pu. '
-          '<link href="pdf:Netzplanung_Elektromobilitaet_Bericht_DE.pdf" color="#116b72">Zum ausführlichen Ergebnisbericht</link>.','StudyNote'),
-        p(f'<b>Ohne EV, gleiche acht Wochen:</b> Bei Basis-P/Q ×2,5 erreicht der Trafo {german_number(no_ev["no_ev"]["max_trafo_percent"],2)} %, '
-          f'die niedrigste Spannung liegt bei {german_number(no_ev["no_ev"]["min_voltage_pu"],4)} pu.','StudyNote'),
-    ]
-    story+=[PageBreak(),p('Handlungsoptionen','StudyHeading'),p(f'Grundstudie mit 86 EV, acht kritische Wochen, {reference_name}, Basislast P und Q ×2,5. Je Woche folgen 48 h Nachlauf.','StudyNote')]
-    rows=[['Option','Trafo max. [%]','Leitung max. [%]','U min. [pu]','Überschreitung [h]']]
-    for label,summary in [('250 kVA, ungesteuert',k['baseline']),('250 kVA, ideal gesteuert',k['controlled']),('Ein 400-kVA-Trafo, ungesteuert',single),('2 × 250 kVA parallel, ungesteuert',parallel)]:
-        rows.append([label,german_number(summary['max_trafo_percent'],2),german_number(summary['max_line_percent'],2),german_number(summary['min_voltage_pu'],4),german_number(summary['violation_hours'],2)])
-    departures = format(k['service']['completed_departures'], ',').replace(',', '.')
-    options = table(rows,[157,76,80,75,103])
-    options.setStyle(TableStyle([('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
-    story += [
-        p('Tabelle 2. Maßnahmenvergleich bei gleicher Nachfrage','StudyCaption'),
-        options,
-        p('Netz- und Servicebewertung','StudyHeading'),
-        p(f'<b>Ideale Steuerung.</b> In den acht Wochen bleiben Trafo und Leitungen bei höchstens 100 % und die Spannung bei 0,90–1,10 pu. '
-          f'Gegenüber ungesteuertem Laden fehlen bei Abfahrt höchstens <b>{german_number(k["service"]["max_additional_departure_deficit_kwh"],3)} kWh</b> zusätzlich. '
-          f'In {len(weeks)} Variantenwochen ohne Nachlauf sind es bis zu <b>{german_number(max(deficits),2)} kWh</b>. '
-          f'{affected} von {len(interventions)} Varianten überschreiten {german_number(service_limit)} kWh. '
-          f'Zusätzliche ungedeckte Fahrenergie in beiden Vergleichen: {reserve["extra_drive_kwh"]:g} kWh.'),
-        p(f'Erfasst wurden {departures} abgeschlossene Aufenthalte. Die Regelung begrenzt die '
-          f'Ladeleistung insgesamt {german_number(k["control"]["active_hours"],2)} h, am Stück bis zu {german_number(k["control"]["longest_episode_hours"],2)} h. '
-          f'Im 48-h-Nachlauf tritt kein neuer Netzengpass auf, der maximale verbleibende Unterschied im Ladezustand beträgt '
-          f'{german_number(k["service"]["max_48h_state_gap_kwh"],3)} kWh. Unter idealer Steuerung liegt die Spitze praktisch '
-          'am Nennstrom. Bei Basis-P/Q plus 1 % '
-          f'beträgt das größte zusätzliche Abfahrtsdefizit {german_number(higher["max_additional_departure_deficit_kwh"],3)} kWh. '
-          'Bei kurzen Aufenthalten bleibt das nominale Ladeziel teils auch ohne Regelung unerreicht.','StudyNote'),
-        p(f'<b>Spannungsreserve.</b> Das Band 0,95–1,05 pu dient zur Wochenauswahl und Reserveprüfung. '
-          f'Bei idealer Regelung fällt die Spannung in {reserve["dip_count"]} von {len(weeks)} Fällen für jeweils '
-          f'{reserve["minutes_per_dip_week"]} Minuten unter 0,95 pu, bis auf {german_number(reserve["ideal_min_pu"],4)} pu. '
-          f'Mit 400 kVA beträgt der Abstand zur Untergrenze bei 1,025 pu Einspeisung nur '
-          f'{german_number(reserve["margin_pu"],4)} pu. Bei 1,00 pu sinkt die Mindestspannung auf '
-          f'<b>{german_number(min(changed["voltage"]),4)} pu</b>. In {changed["dips"]} von {len(weeks)} Fällen fällt sie unter 0,95 pu.'),
-        p(f'<b>15 Minuten Stellverzug.</b> Am 250-kVA-Trafo gilt die Leistungsgrenze der vorigen Viertelstunde. '
-          f'Bei 1,025 pu ergeben 100 % und 95 % Regelziel jeweils {german_number(base["hours"],2)} h Überlast über alle '
-          f'{len(weeks)} Variantenwochen. Das größte zusätzliche Abfahrtsdefizit steigt von '
-          f'{german_number(max(base["deficit"]),3)} auf {german_number(max(changed["deficit"]),3)} kWh.'),
-        p('Was die Überlast für die Temperatur bedeutet', 'StudyHeading'),
-        p(f'Im Reservetest der Referenzflotte verteilen sich {german_number(events["total_hours"],2)} h über 100 % '
-          f'auf {events["episodes"]} Ereignisse. Das längste dauert {round(events["longest_episode_hours"]*60)} Minuten. '
-          f'Über 340 Tage je Variante ergibt das vereinfachte Modell bei {winding["effective_minutes"]:g} min '
-          f'effektiver Wicklungszeitkonstante maximal {german_number(hottest["rise_k"],2)} K über Umgebung. '
-          f'Das entspricht {german_number(20+hottest["rise_k"],2)} °C bei 20 °C und '
-          f'{german_number(hottest["temperature_c"],2)} °C bei 35 °C. Mit {winding["sensitivity_effective_minutes"]:g} min '
-          f'sind es {german_number(sensitivity_peak,2)} K bzw. {german_number(thermal["ambient_c"]+sensitivity_peak,2)} °C bei 35 °C. '
-          'Daraus lässt sich keine Lebensdauer ableiten.'),
-    ]
-    story+=[p('Grenzen','StudyHeading'),p('Je Scan 49 vollständige Wochen (343 Tage) ohne Zeitumstellung. Symmetrische AC-Lastflüsse in 15-Minuten-Schritten erlauben keine normgerechte Beurteilung der Spannungsqualität. Die Regelung kennt den Netzzustand. Die Wochenvergleiche belegen keinen durchgehend geregelten Jahresbetrieb. Standort, Phasenaufteilung, Schutz und Kosten sind separat zu prüfen.','StudyNote')]
-    story += [
-        p('Nachweis', 'StudyHeading'),
-        p('Ergebnisse in results/data/ und Rechenweg in METHODIK.md. '
-          '<link href="https://www.vde.com/studie-gzf" color="#116b72">VDE FNN Gleichzeitigkeit</link> · '
-          '<link href="https://webstore.iec.ch/en/publication/34351" color="#116b72">IEC 60076-7:2018, § 8.2, Gl. (5)–(8), Tab. 4</link>.',
-          'StudyNote'),
-        p(DATA_SOURCES, 'StudyNote'),
-    ]
-    path=ROOT/'results/reports/Netzplanung_Elektromobilitaet_Kurzfassung_DE.pdf'
+    path = ROOT/'results/reports/Netzplanung_Elektromobilitaet_Kurzfassung_DE.pdf'
     doc=SimpleDocTemplate(str(path),pagesize=A4,leftMargin=42,rightMargin=42,topMargin=37,bottomMargin=50,title=PDF_TITLE + " | Kurzfassung",author=PDF_AUTHOR)
     draw_footer=partial(footer,edition_date=date.today())
     doc.build(story,onFirstPage=draw_footer,onLaterPages=draw_footer)
     from pypdf import PdfReader
     pages=len(PdfReader(path).pages)
     if pages!=2:raise ValueError(f'Expected two pages, generated {pages}')
-    print(path, pages, 'pages')
+    print(path.name, pages, 'pages')
 if __name__=='__main__':main()
